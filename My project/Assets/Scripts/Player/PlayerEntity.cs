@@ -4,9 +4,9 @@ namespace Player
 {
     public class PlayerEntity : MonoBehaviour
     {
-        [SerializeField] private PlayerMovement _playerMovement;
+        [SerializeField] private MovementController _playerMovement;
         [SerializeField] private WeaponPositionController _weaponPositionController;
-        public PlayerMovement playerMovement => _playerMovement;
+        public MovementController playerMovement => _playerMovement;
         public WeaponPositionController WeaponPositionController => _weaponPositionController;
     }
 }
