@@ -67,7 +67,6 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log(gameObject.name + " collided with " + other.gameObject.name);
         if (_isDisposed) return;
 
         if (other.CompareTag($"Enemy"))

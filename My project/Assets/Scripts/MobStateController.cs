@@ -18,6 +18,7 @@ namespace DefaultNamespace
         private void TransitionToDeath()
         {
             _body.enabled = false;
+            _ = AwaitAndRemoveBody();
         }
 
         private async UniTask AwaitAndRemoveBody()
