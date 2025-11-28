@@ -1,6 +1,7 @@
-using UnityEngine;
+using System.Collections.Generic;
 
 public static class PlayerStats
 {
-    public static float MoveSpeed = 5f;
+    public static float MoveSpeed = 3f;
+    public static List<string> WeaponIds = new() { "Pistol", "BigPistol" };
 }

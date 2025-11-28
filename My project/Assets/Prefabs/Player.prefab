@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 3696970228066582795}
   - component: {fileID: 5938588999913143927}
   - component: {fileID: 9179725376306756521}
+  - component: {fileID: 4067241924208428155}
+  - component: {fileID: 5836518471737605835}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -111,6 +113,33 @@ CapsuleCollider2D:
   m_Offset: {x: 0.00000020861626, y: 0.0051220655}
   m_Size: {x: 0.9405063, y: 1.9834554}
   m_Direction: 0
+--- !u!114 &4067241924208428155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7757625119034889028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fa920dd5dfc49fb9e521c9ae506cc48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerEntity
+  _playerMovement: {fileID: 5938588999913143927}
+  _weaponPositionController: {fileID: 5836518471737605835}
+--- !u!114 &5836518471737605835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7757625119034889028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d79690ecc5e00e24badc307b37648076, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponPositionController
+  _prefabsBundle: {fileID: 11400000, guid: a38567a3e84080044ae821af2f249a71, type: 2}
 --- !u!1 &7842551034381444022
 GameObject:
   m_ObjectHideFlags: 0

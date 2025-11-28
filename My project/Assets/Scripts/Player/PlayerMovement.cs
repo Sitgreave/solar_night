@@ -1,14 +1,16 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class TopDownMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
+    public static Transform Player { get; private set; }
     private Rigidbody2D _rb;
     private Vector2 _input;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+        Player = transform;
     }
 
     private void Update()
