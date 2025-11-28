@@ -12,6 +12,7 @@ public abstract class WeaponBehaviour : MonoBehaviour
     [SerializeField] private Bullet _bulletPrefab;
     [SerializeField] private float _playerFollowSpeed = 10f;
     [SerializeField] private float _distanceFromPlayer = 1.2f;
+    public float AngleOffset; 
     protected Bullet BulletPrefab => _bulletPrefab;
     private bool _isReloading;
     protected float Damage => _damage;

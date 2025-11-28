@@ -50,16 +50,14 @@ public class WeaponPositionController : MonoBehaviour
 
             var targetPos = _playerTransform.position + dir * distance;
 
-            // движение каждого оружия индивидуально
-            weapon.transform.position =
-                    Vector3.Lerp(
-                            weapon.transform.position,
-                            targetPos,
-                            Time.deltaTime * speed
-                    );
+            weapon.transform.position = Vector3.Lerp(
+                    weapon.transform.position,
+                    targetPos,
+                    Time.deltaTime * speed
+            );
 
-            // поворот каждого оружия на мышь
-            weapon.transform.rotation = Quaternion.Euler(0, 0, angle);
+            var finalAngle = angle + weapon.AngleOffset;
+            weapon.transform.rotation = Quaternion.Euler(0, 0, finalAngle);
         }
     }
 }
