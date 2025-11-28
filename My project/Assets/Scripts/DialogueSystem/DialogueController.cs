@@ -18,9 +18,10 @@ public class DialogueController : MonoBehaviour
     [Header("Images")] [SerializeField] private Image _leftImage;
     [SerializeField] private Image _rightImage;
     [Header("UI")] [SerializeField] private TMP_Text _dialogueText;
-    [SerializeField] private TMP_Text _nameText; // <-- добавлено
+    [SerializeField] private TMP_Text _nameText;
     [SerializeField] private float _speed = 0.02f;
     [SerializeField] private ObservedButton _button;
+    [SerializeField] private CanvasGroup _canvasGroup;
     [Header("Data")] [SerializeField] private DialogueBundle _dialogueBundle;
     private CancellationTokenSource _typingCts;
     private DialogueSequence _currentSequence;
@@ -45,12 +46,19 @@ public class DialogueController : MonoBehaviour
 
     public UniTask ShowSequence(string sequenceId)
     {
+        gameObject.SetActive(true);
+        _canvasGroup.alpha = 0f;
+        _canvasGroup.DOFade(1f, 0.3f);
+
         _currentSequence = _dialogueBundle.GetDialogue(sequenceId);
         _currentIndex = 0;
 
         _dialogueText.text = "";
         _nameText.text = "";
         _nameText.gameObject.SetActive(false);
+
+        _leftImage.gameObject.SetActive(false);
+        _rightImage.gameObject.SetActive(false);
 
         return RunCurrent();
     }
@@ -61,17 +69,17 @@ public class DialogueController : MonoBehaviour
 
     public void Next()
     {
-        // 1. Если идёт тайпинг → skip
+        // 1. Если идёт тайпинг — скип
         if (!_awaitNextClick)
         {
             Skip();
             return;
         }
 
-        // 2. Тайпинг завершён → следующий шаг
+        // 2. Тайпинг завершён — продолжаем
         _awaitNextClick = false;
 
-        // 3. Если это последняя реплика → закрыть
+        // 3. Если последняя реплика — закрыть
         if (_currentIndex >= _currentSequence.Steps.Count - 1)
         {
             CloseDialogue();
@@ -96,7 +104,7 @@ public class DialogueController : MonoBehaviour
             await ShowDialogue(step);
             _currentIndex++;
 
-            if (_currentIndex > _currentSequence.Steps.Count - 1)
+            if (_currentIndex >= _currentSequence.Steps.Count)
                 break;
         }
     }
@@ -148,13 +156,9 @@ public class DialogueController : MonoBehaviour
         var hasPrev = _lastCharacter.TryGetValue(data.Side, out var prev);
         var same = hasPrev && prev.Name == data.Name;
 
-        // Старый персонаж исчезает
         if (!same && hasPrev)
-        {
             await HideCharacter(GetImage(prev.Side));
-        }
 
-        // Новый персонаж входит
         if (!same)
         {
             _lastCharacter[data.Side] = data;
@@ -164,6 +168,11 @@ public class DialogueController : MonoBehaviour
             img.SetNativeSize();
 
             await ShowCharacter(data.Side);
+            HighlightActiveCharacter(data.Side);
+        }
+        else
+        {
+            HighlightActiveCharacter(data.Side);
         }
     }
 
@@ -176,7 +185,6 @@ public class DialogueController : MonoBehaviour
         var final = side == ESide.Left ? _leftFinalPoint : _rightFinalPoint;
 
         float fixedY = final.anchoredPosition.y;
-
         rect.anchoredPosition = new Vector2(begin.anchoredPosition.x, fixedY);
 
         img.color = Color.white;
@@ -201,6 +209,18 @@ public class DialogueController : MonoBehaviour
         rect.localScale = Vector3.one;
         img.color = Color.white;
         img.gameObject.SetActive(false);
+    }
+
+    private void HighlightActiveCharacter(ESide activeSide)
+    {
+        const float activeAlpha = 1f;
+        const float inactiveAlpha = 0.55f;
+
+        if (_leftImage.gameObject.activeSelf)
+            _leftImage.DOFade(activeSide == ESide.Left ? activeAlpha : inactiveAlpha, 0.25f);
+
+        if (_rightImage.gameObject.activeSelf)
+            _rightImage.DOFade(activeSide == ESide.Right ? activeAlpha : inactiveAlpha, 0.25f);
     }
 
     private Image GetImage(ESide side)
@@ -240,12 +260,13 @@ public class DialogueController : MonoBehaviour
         _nameText.text = "";
         _nameText.gameObject.SetActive(false);
 
-        if (_leftImage.gameObject.activeSelf)
-            _leftImage.gameObject.SetActive(false);
-
-        if (_rightImage.gameObject.activeSelf)
-            _rightImage.gameObject.SetActive(false);
+        _leftImage.gameObject.SetActive(false);
+        _rightImage.gameObject.SetActive(false);
 
         _currentIndex = _currentSequence.Steps.Count;
+
+        _canvasGroup.DOFade(0f, 0.3f)
+                .SetEase(Ease.OutCubic)
+                .OnComplete(() => gameObject.SetActive(false));
     }
 }
