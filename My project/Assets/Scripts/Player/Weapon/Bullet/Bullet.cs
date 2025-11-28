@@ -3,7 +3,7 @@ using System;
 using System.Threading;
 using UnityEngine;
 
-public class Bullet : MonoBehaviour, IDisposable
+public class Bullet : MonoBehaviour
 {
     private Vector2 _dir;
     private float _speed;
@@ -16,6 +16,7 @@ public class Bullet : MonoBehaviour, IDisposable
     public void Init(CustomObjectPool<Bullet> pool)
     {
         _pool = pool;
+        _isDisposed = false;
     }
 
     public void Fire(Vector2 direction, float speed, float lifeTime, float damage)
@@ -66,17 +67,23 @@ public class Bullet : MonoBehaviour, IDisposable
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        Debug.Log(gameObject.name + " collided with " + other.gameObject.name);
         if (_isDisposed) return;
 
-        // пример
-        // var enemy = other.GetComponent<Enemy>();
-        // if (enemy != null) enemy.Hit(_damage);
-
-        Dispose();
-        _pool.Return(this);
+        if (other.CompareTag($"Enemy"))
+        {
+            var takeDamageBehaviour = other.gameObject.GetComponent<TakeDamageBehaviour>();
+            takeDamageBehaviour.GetDamage(_damage);
+            OnDispose();
+            _pool.Return(this);
+        }
+        else if(other.CompareTag($"Player"))
+        {
+            
+        }
     }
 
-    public void Dispose()
+    public void OnDispose()
     {
         if (_isDisposed) return;
 
@@ -91,12 +98,12 @@ public class Bullet : MonoBehaviour, IDisposable
     private void OnDisable()
     {
         // Если пул отключил объект — тоже остановим всё
-        Dispose();
+        OnDispose();
     }
 
     private void OnDestroy()
     {
         // Если объект уничтожили – остановим задачи во избежание ошибок
-        Dispose();
+        OnDispose();
     }
 }

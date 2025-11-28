@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 9179725376306756521}
   - component: {fileID: 4067241924208428155}
   - component: {fileID: 5836518471737605835}
+  - component: {fileID: 3250013997833023235}
+  - component: {fileID: 7083952566905137678}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -140,6 +142,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPositionController
   _prefabsBundle: {fileID: 11400000, guid: a38567a3e84080044ae821af2f249a71, type: 2}
+--- !u!114 &3250013997833023235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7757625119034889028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebe2f915ea9a48d89a51639669aff68f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.MobStateController
+  _takeDamageBehaviour: {fileID: 7083952566905137678}
+  _timeToRemoveBody: 5
+  _body: {fileID: 9179725376306756521}
+--- !u!114 &7083952566905137678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7757625119034889028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8badb69b675511d419da9a70a2ea8656, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TakeDamageBehaviour
+  _maxHealth: 100
+  _health: 100
+  _isPlayer: 1
 --- !u!1 &7842551034381444022
 GameObject:
   m_ObjectHideFlags: 0
