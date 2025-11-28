@@ -5,9 +5,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Dialogue Bundle", menuName = "Dialogue Bundle")]
 public class DialogueBundle : ScriptableObject
 {
-    [SerializeField] private List<Dialogue> _dialogueList;
+    [SerializeField] private List<DialogueSequence> _dialogueList;
 
-    public Dialogue GetDialogue(string id)
+    public DialogueSequence GetDialogue(string id)
     {
         return _dialogueList.First(d => d.Id == id);
     }
