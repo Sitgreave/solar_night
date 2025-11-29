@@ -54,6 +54,12 @@ MonoBehaviour:
   _playerFollowSpeed: 10
   _distanceFromPlayer: 1.61
   AngleOffset: 0
+  _enablePositionRecoil: 1
+  _recoilDistance: 0.005
+  _recoilDuration: 0.2
+  _enableScaleRecoil: 0
+  _scalePunch: 0.1
+  _scaleDuration: 0.08
   _precreateBulletCount: 20
   _lifeTime: 3
   _orientation: 0
