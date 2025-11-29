@@ -1,6 +1,5 @@
 ﻿using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace DefaultNamespace.Enemy
 {
@@ -16,6 +15,10 @@ namespace DefaultNamespace.Enemy
         public float AttackDelay;
         public float AttackRange;
         public EAttackType AttackType;
+        public EWeaponName WeaponName;
+        public float ChargeSpeed = 15;
+        public float ChargeTime = 1.5f;
+        public RuntimeAnimatorController AnimatorOverrideController;
     }
 
     [Serializable]
@@ -40,5 +43,6 @@ namespace DefaultNamespace.Enemy
         Charge,
         Shot,
         Aura,
+        NoneSpecial,
     }
 }

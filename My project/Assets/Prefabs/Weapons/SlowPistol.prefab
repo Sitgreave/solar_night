@@ -137,20 +137,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6fa0983097ad044381a1a415b19cbae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StandardRangeWeapon
-  _interval: 0.7
+  _interval: 0.1
   _animationTime: 0
-  _damage: 30
-  _impulseForce: 25
+  _damage: 3
+  _impulseForce: 10
   _bulletPrefab: {fileID: -3476640315609405246, guid: 33c7b1d2ddad2154581650988b55fa81, type: 3}
   _playerFollowSpeed: 5
-  _distanceFromPlayer: 1.5
+  _distanceFromPlayer: 1
+  _controlledByPlayer: 1
   AngleOffset: 0
   AudioPlayer: {fileID: 4151177383213060686}
   _enablePositionRecoil: 1
-  _recoilDistance: 0.15
+  _recoilDistance: 0.2
   _recoilDuration: 0.2
   _enableScaleRecoil: 1
-  _scalePunch: 0.1
+  _scalePunch: 0.13
   _scaleDuration: 0.08
   _precreateBulletCount: 20
   _lifeTime: 0.5

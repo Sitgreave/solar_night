@@ -9,12 +9,12 @@ namespace Player.WeaponCreation
     {
         public List<WeaponData> AllWeapons;
 
-        public WeaponBehaviour GetBehaviour(string id)
+        public WeaponBehaviour GetBehaviour(EWeaponName id)
         {
             return AllWeapons.First(x => x.Id == id).Prefab;
         }
 
-        public List<WeaponBehaviour> GetBehaviours(List<string> id)
+        public List<WeaponBehaviour> GetBehaviours(List<EWeaponName> id)
         {
             return AllWeapons.Where(x => id.Contains(x.Id)).Select(x => x.Prefab).ToList();
         }

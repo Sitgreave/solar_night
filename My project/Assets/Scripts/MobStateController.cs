@@ -15,13 +15,12 @@ namespace DefaultNamespace
         [Header("Refs")] [SerializeField] private TakeDamageBehaviour _takeDamageBehaviour;
         [SerializeField] private Collider2D _body;
         [SerializeField] private SpriteRenderer _bodySprite;
-        [SerializeField] private IInputProvider _inputProvider;
+    
         private Color _defaultColor;
         private float _defaultScale;
 
         private void Awake()
         {
-            _inputProvider = GetComponent<IInputProvider>();
             _defaultColor = _bodySprite.color;
             _defaultScale = _bodySprite.transform.localScale.x;
             transform.localScale = Vector3.one * _defaultScale;
@@ -37,22 +36,6 @@ namespace DefaultNamespace
         {
             _takeDamageBehaviour.OnDeath -= TransitionToDeath;
             _takeDamageBehaviour.OnTakeDamage -= DamageImpact;
-        }
-
-        private void Update()
-        {
-            if (_inputProvider == null) return;
-
-            var dir = _inputProvider.GetMoveDirection();
-            SetLookDirection(dir);
-        }
-
-        private void SetLookDirection(Vector2 lookDir)
-        {
-            if (lookDir.sqrMagnitude < 0.0001f)
-                return;
-
-            _bodySprite.flipX = lookDir.x > 0;
         }
 
         // ----------- DAMAGE IMPACT + KNOCKBACK -----------
@@ -93,16 +76,9 @@ namespace DefaultNamespace
             var target = start + (Vector3)(hitDir * force);
 
             DOTween.Kill($"{gameObject.GetHashCode()}_knock");
+            var rb = _body.attachedRigidbody;
 
-            transform.DOMove(target, _knockbackDuration)
-                    .SetEase(Ease.OutQuad)
-                    .SetId($"{gameObject.GetHashCode()}_knock")
-                    .OnComplete(() =>
-                    {
-                        transform.DOMove(start, _knockbackDuration * 0.7f)
-                                .SetEase(Ease.OutQuad)
-                                .SetId($"{gameObject.GetHashCode()}_knock");
-                    });
+            rb.AddForce(target, ForceMode2D.Impulse);
         }
 
         // ----------- DEATH -----------
@@ -115,15 +91,10 @@ namespace DefaultNamespace
         private async UniTask AwaitAndRemoveBody()
         {
             var dur = _timeToRemoveBody * 0.9f;
-
-            var t = _bodySprite.transform;
-            t.localScale = Vector3.one; // гарантированное центрирование
-
             // красивое исчезновение
             var seq = DOTween.Sequence();
 
             seq.Join(_bodySprite.DOFade(0, dur))
-                    .Join(t.DOScale(0.7f, dur))
                     .SetEase(Ease.OutQuad);
 
             await seq.AsyncWaitForCompletion();
