@@ -4,6 +4,7 @@ public class StandardRangeWeapon : WeaponBehaviour
 {
     [SerializeField] private int _precreateBulletCount = 100;
     [SerializeField] private float _lifeTime = 2f;
+    [SerializeField] private Transform _outputPoint;
     private CustomObjectPool<Bullet> _pool;
 
     private void Start()
@@ -15,7 +16,9 @@ public class StandardRangeWeapon : WeaponBehaviour
         );
 
         foreach (var b in _pool.Active)
+        {
             b.Init(_pool);
+        }
     }
 
     protected override void Attack()
@@ -26,6 +29,6 @@ public class StandardRangeWeapon : WeaponBehaviour
         bullet.transform.rotation = transform.rotation;
 
         bullet.Init(_pool);
-        bullet.Fire(transform.right, Impulse, _lifeTime, Damage);
+        bullet.Fire(_outputPoint.right, _outputPoint.position, Impulse, _lifeTime, Damage);
     }
 }

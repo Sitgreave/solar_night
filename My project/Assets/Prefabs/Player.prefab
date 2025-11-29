@@ -146,7 +146,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.MobStateController
   _takeDamageBehaviour: {fileID: 7083952566905137678}
   _timeToRemoveBody: 5
+  _damageImactTime: 0.5
   _body: {fileID: 9179725376306756521}
+  _bodySprite: {fileID: 7547158070180760309}
 --- !u!114 &7083952566905137678
 MonoBehaviour:
   m_ObjectHideFlags: 0

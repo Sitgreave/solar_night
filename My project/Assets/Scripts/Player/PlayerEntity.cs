@@ -6,6 +6,7 @@ namespace Player
     {
         [SerializeField] private MovementController _playerMovement;
         [SerializeField] private WeaponPositionController _weaponPositionController;
+        
         public MovementController playerMovement => _playerMovement;
         public WeaponPositionController WeaponPositionController => _weaponPositionController;
     }

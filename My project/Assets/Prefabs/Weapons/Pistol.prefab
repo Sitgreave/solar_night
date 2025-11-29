@@ -30,7 +30,8 @@ Transform:
   m_LocalPosition: {x: 0.95, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 7454865433414832091}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6804204507902974454
@@ -51,10 +52,11 @@ MonoBehaviour:
   _impulseForce: 25
   _bulletPrefab: {fileID: -3476640315609405246, guid: 57340b3f77d97ec42a8db814d5a1bb87, type: 3}
   _playerFollowSpeed: 10
-  _distanceFromPlayer: -1.5
-  AngleOffset: 180
-  _precreateBulletCount: 100
+  _distanceFromPlayer: -1.61
+  AngleOffset: 0
+  _precreateBulletCount: 20
   _lifeTime: 3
+  _outputPoint: {fileID: 7454865433414832091}
 --- !u!212 &1452867419630315643
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -113,3 +115,34 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &6643470829842628483
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7454865433414832091}
+  m_Layer: 0
+  m_Name: OutputPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7454865433414832091
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6643470829842628483}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.28508213, w: 0.9585032}
+  m_LocalPosition: {x: 0.254, y: 0.223, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 841519609582768529}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 33.128}

@@ -15,15 +15,15 @@ MonoBehaviour:
   _dialogueList:
   - Id: intro
     Steps:
-    - Name: AQ
-      Sprite: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+    - Name: "\u0424\u0412\u0424\u042B\u0412"
+      Sprite: {fileID: 0}
       Side: 0
-      Phrase: HI!
-    - Name: BQ
-      Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+      Phrase: 
+    - Name: "\u0424\u0412\u0424\u042B\u0412"
+      Sprite: {fileID: 0}
       Side: 0
-      Phrase: HI!
-    - Name: AQR
-      Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-      Side: 1
-      Phrase: BYE
+      Phrase: 
+    - Name: "\u0424\u0412\u0424\u042B\u0412"
+      Sprite: {fileID: 0}
+      Side: 0
+      Phrase: 

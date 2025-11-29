@@ -1,6 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
+using DG.Tweening;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -12,15 +13,26 @@ public class Bullet : MonoBehaviour
     private CustomObjectPool<Bullet> _pool;
     private bool _isDisposed;
     private CancellationTokenSource _cts;
+    private Vector2 _scale;
+
+    private void Awake()
+    {
+        _scale = transform.localScale;
+    }
 
     public void Init(CustomObjectPool<Bullet> pool)
     {
+        gameObject.SetActive(false);
         _pool = pool;
+        _speed = 0;
+        _dir = Vector2.zero;
+        transform.localScale = _scale;
         _isDisposed = false;
     }
 
-    public void Fire(Vector2 direction, float speed, float lifeTime, float damage)
+    public void Fire(Vector2 direction, Vector2 pos, float speed, float lifeTime, float damage)
     {
+        transform.position = pos;
         _dir = direction.normalized;
         _speed = speed;
         _lifeTime = lifeTime;
@@ -28,7 +40,7 @@ public class Bullet : MonoBehaviour
 
         _cts?.Cancel();
         _cts = new CancellationTokenSource();
-
+        gameObject.SetActive(true);
         MoveLoop(_cts.Token).Forget();
     }
 
@@ -65,7 +77,7 @@ public class Bullet : MonoBehaviour
         _pool.Return(this);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private async void OnTriggerEnter2D(Collider2D other)
     {
         if (_isDisposed) return;
 
@@ -73,13 +85,19 @@ public class Bullet : MonoBehaviour
         {
             var takeDamageBehaviour = other.gameObject.GetComponent<TakeDamageBehaviour>();
             takeDamageBehaviour.GetDamage(_damage);
+            _speed *= .05f;
+            await AnimatedDestroy();
             OnDispose();
             _pool.Return(this);
         }
-        else if(other.CompareTag($"Player"))
+        else if (other.CompareTag($"Player"))
         {
-            
         }
+    }
+
+    private async UniTask AnimatedDestroy()
+    {
+        await transform.DOScale(.2f, .2f).AsyncWaitForCompletion();
     }
 
     public void OnDispose()

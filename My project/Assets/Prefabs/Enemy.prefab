@@ -11,10 +11,13 @@ GameObject:
   - component: {fileID: 2459867218413653539}
   - component: {fileID: 5820809809974159613}
   - component: {fileID: 2280882934537427632}
+  - component: {fileID: 3813453677100607076}
   - component: {fileID: 5921613583097241366}
   - component: {fileID: 2357200687509726261}
   - component: {fileID: 9076816094601977944}
-  m_Layer: 0
+  - component: {fileID: 7063337993163132880}
+  - component: {fileID: 2262282634189927839}
+  m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -82,7 +85,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.80417824, g: 0, b: 1, a: 1}
   m_FlipX: 0
@@ -109,6 +112,27 @@ MonoBehaviour:
   _maxHealth: 100
   _health: 100
   _isPlayer: 0
+--- !u!114 &3813453677100607076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6370784545050463423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73257449f66f4808a5d9bcf8b2caf940, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIController
+  Target: {fileID: 0}
+  AttackRange: 1.2
+  StopDistance: 0.7
+  AvoidanceRadius: 0.8
+  TargetWeight: 1.6
+  AvoidWeight: 0.35
+  AllyMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!50 &5921613583097241366
 Rigidbody2D:
   serializedVersion: 5
@@ -124,7 +148,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -135,7 +159,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &2357200687509726261
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -196,4 +220,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.MobStateController
   _takeDamageBehaviour: {fileID: 2280882934537427632}
   _timeToRemoveBody: 3
+  _damageImactTime: 0.5
   _body: {fileID: 2357200687509726261}
+  _bodySprite: {fileID: 5820809809974159613}
+--- !u!114 &7063337993163132880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6370784545050463423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8b48c1884664a01961b96325ce45c9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovementController
+  MoveSpeed: 5
+  Acceleration: 12
+  Deceleration: 16
+--- !u!114 &2262282634189927839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6370784545050463423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30b14426cc4395843a8ba95b47717ae3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIInputProvider
+  TargetPoint: {x: 0, y: 0}

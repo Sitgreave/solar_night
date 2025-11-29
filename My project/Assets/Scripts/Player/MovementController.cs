@@ -21,6 +21,8 @@ public class MovementController : MonoBehaviour
     private void FixedUpdate()
     {
         var targetDir = _input.GetMoveDirection();
+        if (targetDir == Vector2.negativeInfinity) return;
+
         var targetVelocity = targetDir * MoveSpeed;
 
         // --- Плавное ускорение и торможение ---

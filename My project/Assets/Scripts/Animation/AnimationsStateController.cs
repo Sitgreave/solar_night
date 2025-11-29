@@ -1,5 +1,3 @@
-using System;
-using UnityEditor.Animations;
 using UnityEngine;
 
 public class AnimationsStateController : MonoBehaviour
@@ -13,8 +11,6 @@ public class AnimationsStateController : MonoBehaviour
 
     private void Actualize()
     {
-        var angle = _movementController.Angle;
-        _animatorController.SetFloat(_angle, angle);
         var speed = _movementController.SpeedPercent;
         _animatorController.SetFloat(_speed, speed);
     }

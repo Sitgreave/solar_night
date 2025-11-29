@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5724873291777512456
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6052275807616834282}
+  m_Layer: 0
+  m_Name: OutputPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6052275807616834282
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5724873291777512456}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.29445183, w: 0.9556663}
+  m_LocalPosition: {x: 0.229, y: 0.223, z: 0}
+  m_LocalScale: {x: 0.7692308, y: 0.7692308, z: 0.7692308}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 7524553445401956542}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 34.249}
 --- !u!1 &6998139522790297849
 GameObject:
   m_ObjectHideFlags: 0
@@ -30,7 +61,8 @@ Transform:
   m_LocalPosition: {x: 0.95, y: 0, z: 0}
   m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 6052275807616834282}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5497492679997053088
@@ -81,7 +113,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_Sprite: {fileID: 4319395737909131107, guid: aaaee5023bfc1d441ab074b5ca7e1bf0, type: 3}
-  m_Color: {r: 0.78113204, g: 0.35224634, b: 0.35224634, a: 1}
+  m_Color: {r: 0.82641506, g: 0.7531292, b: 0.7531292, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -103,13 +135,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6fa0983097ad044381a1a415b19cbae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StandardRangeWeapon
-  _interval: 0.5
-  _animationTime: 0.01
+  _interval: 0.3
+  _animationTime: 0.04
   _damage: 30
   _impulseForce: 40
   _bulletPrefab: {fileID: -3476640315609405246, guid: 33c7b1d2ddad2154581650988b55fa81, type: 3}
   _playerFollowSpeed: 5
   _distanceFromPlayer: 1.5
-  AngleOffset: 0
-  _precreateBulletCount: 100
+  AngleOffset: 180
+  _precreateBulletCount: 20
   _lifeTime: 2
+  _outputPoint: {fileID: 6052275807616834282}
