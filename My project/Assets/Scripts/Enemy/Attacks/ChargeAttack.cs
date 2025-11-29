@@ -8,51 +8,47 @@ public class ChargeAttack : IAttackModule
 {
     private readonly float _chargeSpeed;
     private readonly float _chargeDuration;
-    private readonly float _stopDistance;
+    private readonly Rigidbody2D _rb;
+
+    public ChargeAttack(Rigidbody2D rb, float chargeSpeed, float chargeDuration)
+    {
+        _rb = rb;
+        _chargeSpeed = chargeSpeed;
+        _chargeDuration = chargeDuration;
+    }
 
     public async UniTask Attack(EnemyStatsData stats, PlayerEntity target, WeaponBehaviour weaponBehaviour = null)
     {
-        var enemy = target.transform;
-        Vector2 startPos = enemy.position;
-        Vector2 targetPos = target.transform.position;
+        var delay = stats.AttackDelay;
+        var maxDistance = stats.AttackRange;
 
-        var dir = (targetPos - startPos).normalized;
+        // --- КАСТ / ПОДГОТОВКА ---
+        if (delay > 0f)
+            await UniTask.Delay((int)(delay * 1000));
+
+        // --- ФИКСАЦИЯ НАПРАВЛЕНИЯ ---
+        var startPos = _rb.position;
+        Vector2 targetPoint = target.transform.position;
+        var dir = (targetPoint - startPos).normalized;
 
         var t = 0f;
-        var hit = false;
 
-        // подписка на событие детектора столкновений
-        // var collisionDetector = enemy.GetComponent<OnChargeCollisionDetector>();
-//
-        // if (collisionDetector != null)
-        // {
-        //     collisionDetector.Hit += OnHit;
-        // }
-
-        void OnHit()
+        // --- РЫВОК ---
+        while (t < _chargeDuration)
         {
-            hit = true;
-        }
+            var nextPos = _rb.position + dir * (_chargeSpeed * Time.deltaTime);
 
-        while (t < _chargeDuration && !hit)
-        {
-            enemy.position += (Vector3)(dir * (_chargeSpeed * Time.deltaTime));
-
-            // достиг точки
-            if (Vector2.Distance(enemy.position, targetPos) <= _stopDistance)
+            // Прерываем, если вышли за пределы range
+            if (Vector2.Distance(startPos, nextPos) >= maxDistance)
                 break;
 
+            _rb.MovePosition(nextPos);
+
             t += Time.deltaTime;
-            await UniTask.Yield();
+            await UniTask.Yield(PlayerLoopTiming.FixedUpdate);
         }
 
-        //  // отписка
-        //  if (collisionDetector != null)
-        //  {
-        //      collisionDetector.Hit -= OnHit;
-        //  }
-
-        // остановка
-        // (ты можешь тут дернуть анимацию, звук или смену стейта)
+        // Остановка
+        _rb.velocity = Vector2.zero;
     }
 }

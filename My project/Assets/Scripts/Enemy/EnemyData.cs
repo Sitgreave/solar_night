@@ -17,6 +17,7 @@ namespace DefaultNamespace.Enemy
         public float AttackRange;
         public EAttackType AttackType;
         public EWeaponName WeaponName;
+        public float ChargeSpeed = 15;
     }
 
     [Serializable]

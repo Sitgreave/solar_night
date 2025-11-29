@@ -11,6 +11,7 @@ public class EnemyAttackModule : MonoBehaviour
     private IAttackModule _attackModule;
     private EnemyStatsData _statsData;
     private PlayerEntity _playerEntity;
+    [SerializeField] private Rigidbody2D _rb;
     [SerializeField] private WeaponPrefabsBundle _weaponPrefabsBundle;
     [SerializeField] private Transform _gunPos;
     private WeaponBehaviour _weapon;
@@ -35,7 +36,7 @@ public class EnemyAttackModule : MonoBehaviour
         switch (attackType)
         {
             case EAttackType.Charge:
-                _attackModule = new ChargeAttack();
+                _attackModule = new ChargeAttack(_rb, _statsData.ChargeSpeed, _statsData.AttackDelay);
                 break;
 
             case EAttackType.Shot:

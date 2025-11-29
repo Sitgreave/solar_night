@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using DefaultNamespace.Enemy;
 using Player.WeaponCreation;
 using UnityEngine;
@@ -9,11 +10,10 @@ public class SpawnerController : MonoBehaviour
     [SerializeField] private List<MobSpawner> _spawnPoints;
     [SerializeField] private EnemyBundle _enemyBundle;
     [SerializeField] private PlayerSpawner _playerSpawner;
-  
 
-    public EnemyEntity Spawn(EMobNames mobName)
+    public async UniTask<EnemyEntity> Spawn(EMobNames mobName)
     {
-        _playerSpawner.TryGetPlayer(out var playerEntity);
+        var playerEntity = await _playerSpawner.GetPlayerAsync();
         var playerPosition = playerEntity.playerMovement.transform.position;
 
         var farthestSpawner = _spawnPoints

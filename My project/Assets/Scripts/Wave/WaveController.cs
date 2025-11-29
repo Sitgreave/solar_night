@@ -76,7 +76,7 @@ public class WaveController : MonoBehaviour
                 if (chosen == null)
                     chosen = actualPool[^1];
 
-                var entity = _spawnerController.Spawn(chosen.EnemyId);
+                var entity = await _spawnerController.Spawn(chosen.EnemyId);
                 entity.TakeDamageBehaviour.OnDeath += OnMobDied;
 
                 // уменьшаем лимит

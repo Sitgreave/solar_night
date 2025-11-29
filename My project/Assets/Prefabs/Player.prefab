@@ -167,8 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8badb69b675511d419da9a70a2ea8656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TakeDamageBehaviour
-  _maxHealth: 100
-  _health: 100
+  _invulnerabilityTime: 0.2
 --- !u!114 &8547081043239295703
 MonoBehaviour:
   m_ObjectHideFlags: 0

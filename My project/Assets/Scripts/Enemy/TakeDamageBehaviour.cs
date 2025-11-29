@@ -5,10 +5,11 @@ using UnityEngine;
 
 public class TakeDamageBehaviour : MonoBehaviour
 {
+    public int HP => _health;
     [Header("Health")] private int _maxHealth;
     private int _health;
     [Header("Invulnerability")] [SerializeField]
-    private float _invulnerabilityTime = 0.2f; // сек
+    private float _invulnerabilityTime = 0.2f;
     private bool _isInvulnerable;
     private CancellationTokenSource _invulCts;
     public event Action<float, Vector2> OnTakeDamage;
@@ -23,11 +24,15 @@ public class TakeDamageBehaviour : MonoBehaviour
     public void GetDamage(int damage, Vector2 hitDirection)
     {
         if (_health <= 0f) return;
+
+        // если неуязвим — урон не проходит, НЕ трогаем таймер
         if (_isInvulnerable) return;
 
+        // урон проходит
         _health -= damage;
         OnTakeDamage?.Invoke(_health, hitDirection);
 
+        // включаем неуязвимость
         StartInvulnerability().Forget();
 
         if (_health <= 0f)
@@ -38,29 +43,28 @@ public class TakeDamageBehaviour : MonoBehaviour
 
     private async UniTaskVoid StartInvulnerability()
     {
-        if (_invulnerabilityTime <= 0f) return;
+        if (_invulnerabilityTime <= 0f)
+            return;
 
         _isInvulnerable = true;
 
+        // стопим старый токен
         _invulCts?.Cancel();
+
         _invulCts = new CancellationTokenSource();
+        var token = _invulCts.Token;
 
         try
         {
-            await UniTask.Delay(
-                    TimeSpan.FromSeconds(_invulnerabilityTime),
-                    cancellationToken: _invulCts.Token
-            );
+            await UniTask.Delay(TimeSpan.FromSeconds(_invulnerabilityTime), cancellationToken: token);
         }
         catch
         {
-            // ignored
         }
 
-        if (_invulCts != null && !_invulCts.IsCancellationRequested)
-        {
+        // снимаем неуязвимость, если это всё ещё актуальный токен
+        if (!token.IsCancellationRequested)
             _isInvulnerable = false;
-        }
     }
 
     private void OnDisable()
@@ -70,7 +74,6 @@ public class TakeDamageBehaviour : MonoBehaviour
 
         OnTakeDamage = null;
         OnDeath = null;
-
         _isInvulnerable = false;
     }
 }

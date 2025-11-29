@@ -1,4 +1,5 @@
-﻿using Unity.Cinemachine;
+﻿using Cysharp.Threading.Tasks;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace Player.WeaponCreation
@@ -11,6 +12,11 @@ namespace Player.WeaponCreation
 
         private void Start()
         {
+            SpawnImmediate();
+        }
+
+        private void SpawnImmediate()
+        {
             _currentPlayer = Instantiate(_playerPrefab);
             _currentPlayer.WeaponPositionController.Init(_currentPlayer.playerMovement.transform);
             _currentPlayer.WeaponPositionController.AddWeapon(PlayerStats.WeaponIds);
@@ -20,16 +26,19 @@ namespace Player.WeaponCreation
             _currentPlayer.Initialize();
         }
 
-        public bool TryGetPlayer(out PlayerEntity player)
+        /// <summary>
+        /// Гарантированно дождётся появления игрока.
+        /// </summary>
+        public async UniTask<PlayerEntity> GetPlayerAsync()
         {
-            if (_currentPlayer == null)
-            {
-                player = null;
-                return false;
-            }
+            // Если уже есть – сразу вернём
+            if (_currentPlayer != null)
+                return _currentPlayer;
 
-            player = _currentPlayer;
-            return true;
+            // Если вдруг спавн делается где-то позже – ждём
+            await UniTask.WaitUntil(() => _currentPlayer != null);
+
+            return _currentPlayer;
         }
     }
 }

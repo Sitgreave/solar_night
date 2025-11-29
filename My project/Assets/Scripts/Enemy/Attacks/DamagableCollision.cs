@@ -1,3 +1,4 @@
+using System;
 using DefaultNamespace.Enemy;
 using UnityEngine;
 
@@ -11,13 +12,13 @@ public class DamagableCollision : MonoBehaviour
         _dmg = statsData.ContactDamage;
     }
 
-    private void OnTriggerStay(Collider other)
+    private void OnTriggerStay2D(Collider2D other)
     {
-        if (other.gameObject.layer != _targetLayerMask.value) return;
+        if ((_targetLayerMask.value & (1 << other.gameObject.layer)) == 0)
+            return;
 
-        var damageTaker = other.GetComponent<TakeDamageBehaviour>();
-
-        if (damageTaker == null) return;
+        if (!other.TryGetComponent(out TakeDamageBehaviour damageTaker))
+            return;
 
         var direction = other.transform.position - transform.position;
         damageTaker.GetDamage(_dmg, direction);
