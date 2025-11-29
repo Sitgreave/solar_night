@@ -11,23 +11,34 @@ public class Bullet : MonoBehaviour
     private float _lifeTime;
     private int _damage;
     private CustomObjectPool<Bullet> _pool;
-    private bool _isDisposed;
     private CancellationTokenSource _cts;
-    private Vector2 _scale;
+    private bool _isDead;
+    private Vector3 _originalScale;
+    [SerializeField] private Collider2D _collider;
 
     private void Awake()
     {
-        _scale = transform.localScale;
+        _originalScale = transform.localScale;
     }
 
     public void Init(CustomObjectPool<Bullet> pool)
     {
-        gameObject.SetActive(false);
         _pool = pool;
+
+        // Сбрасываем состояние
+        _isDead = false;
         _speed = 0;
         _dir = Vector2.zero;
-        transform.localScale = _scale;
-        _isDisposed = false;
+
+        transform.localScale = _originalScale;
+
+        _collider.enabled = true;
+
+        _cts?.Cancel();
+        _cts?.Dispose();
+        _cts = null;
+
+        gameObject.SetActive(false);
     }
 
     public void Fire(Vector2 direction, Vector2 pos, float speed, float lifeTime, int damage)
@@ -38,26 +49,28 @@ public class Bullet : MonoBehaviour
         _lifeTime = lifeTime;
         _damage = damage;
 
+        _isDead = false;
+        _collider.enabled = true;
+
         _cts?.Cancel();
         _cts = new CancellationTokenSource();
+
         gameObject.SetActive(true);
+
         MoveLoop(_cts.Token).Forget();
     }
 
+    // ---------------- MOVEMENT ----------------
     private async UniTaskVoid MoveLoop(CancellationToken token)
     {
-        var t = 0f;
+        float t = 0;
 
         try
         {
-            while (t < _lifeTime)
+            while (t < _lifeTime && !_isDead)
             {
                 if (token.IsCancellationRequested)
                     break;
-
-                // Bullet уничтожена → выходим немедленно
-                if (this == null || gameObject == null)
-                    return;
 
                 transform.position += (Vector3)(_dir * (_speed * Time.deltaTime));
                 t += Time.deltaTime;
@@ -67,60 +80,71 @@ public class Bullet : MonoBehaviour
         }
         catch (OperationCanceledException)
         {
-            // нормальная отмена
         }
 
-        // если уничтожена — не возвращаем в пул
-        if (this == null || gameObject == null)
-            return;
+        if (!_isDead)
+            Despawn();
+    }
 
+    // ---------------- HIT LOGIC ----------------
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (_isDead) return;
+
+        if (other.CompareTag("Enemy"))
+        {
+            var takeDamage = other.GetComponent<TakeDamageBehaviour>();
+
+            if (takeDamage == null) return;
+            var hitDirection = other.transform.position - transform.position;
+            takeDamage.GetDamage(_damage, hitDirection);
+            HitAndDespawn().Forget();
+        }
+    }
+
+    // ---------------- DEATH LOGIC ----------------
+    private async UniTaskVoid HitAndDespawn()
+    {
+        if (_isDead) return;
+
+        _isDead = true;
+
+        // Отключаем движение мгновенно
+        _speed = .01f;
+        _collider.enabled = false;
+        _cts?.Cancel();
+
+        try
+        {
+            // Анимация разрушения (если объект уже не выключен)
+            if (gameObject.activeInHierarchy)
+                await transform.DOScale(0.2f, 0.15f).AsyncWaitForCompletion();
+        }
+        catch
+        {
+        }
+
+        Despawn();
+    }
+
+    private void Despawn()
+    {
+        if (!gameObject.activeSelf) return;
+
+        // Перестраховка
+        _cts?.Cancel();
+
+        gameObject.SetActive(false);
         _pool.Return(this);
     }
-
-    private async void OnTriggerEnter2D(Collider2D other)
-    {
-        if (_isDisposed) return;
-
-        if (other.CompareTag($"Enemy"))
-        {
-            var takeDamageBehaviour = other.gameObject.GetComponent<TakeDamageBehaviour>();
-            takeDamageBehaviour.GetDamage(_damage);
-            _speed *= .05f;
-            await AnimatedDestroy();
-            OnDispose();
-            _pool.Return(this);
-        }
-        else if (other.CompareTag($"Player"))
-        {
-        }
-    }
-
-    private async UniTask AnimatedDestroy()
-    {
-        await transform.DOScale(.2f, .2f).AsyncWaitForCompletion();
-    }
-
-    public void OnDispose()
-    {
-        if (_isDisposed) return;
-
-        _isDisposed = true;
-
-        // Отключаем все таски
-        _cts?.Cancel();
-        _cts?.Dispose();
-        _cts = null;
-    }
-
+    
     private void OnDisable()
     {
-        // Если пул отключил объект — тоже остановим всё
-        OnDispose();
+        _cts?.Cancel();
     }
 
     private void OnDestroy()
     {
-        // Если объект уничтожили – остановим задачи во избежание ошибок
-        OnDispose();
+        _cts?.Cancel();
     }
 }

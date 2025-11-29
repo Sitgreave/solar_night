@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using DefaultNamespace.Enemy;
+using UnityEngine;
 
 public class SimpleAIFollower : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class SimpleAIFollower : MonoBehaviour
     public LayerMask AllyMask;
     private AIInputProvider _input;
     private static readonly Collider2D[] _buffer = new Collider2D[8];
+    [SerializeField] private EnemyEntity _enemyEntity;
 
     private void Awake()
     {

@@ -5,20 +5,8 @@ public class TakeDamageBehaviour : MonoBehaviour
 {
     [SerializeField] private int _maxHealth = 100;
     [SerializeField] private int _health = 100;
-    [SerializeField] private bool _isPlayer;
-    public event Action<float> OnTakeDamage;
+    public event Action<float, Vector2> OnTakeDamage;
     public event Action OnDeath;
-
-    private void Awake()
-    {
-        if (_isPlayer)
-        {
-            var maxHealth = _maxHealth * PlayerStats.MaxHealthMultiplier;
-            _maxHealth = (int)maxHealth;
-        }
-
-        _health = _maxHealth;
-    }
 
     public void Initialize(int maxHealth)
     {
@@ -26,12 +14,13 @@ public class TakeDamageBehaviour : MonoBehaviour
         _maxHealth = maxHealth;
     }
 
-    public void GetDamage(int damage)
+    public void GetDamage(int damage, Vector2 hitDirection)
     {
         if (_health <= 0f) return;
 
         _health -= damage;
-        OnTakeDamage?.Invoke(_health);
+        
+        OnTakeDamage?.Invoke(_health, hitDirection);
 
         if (_health <= 0f)
         {

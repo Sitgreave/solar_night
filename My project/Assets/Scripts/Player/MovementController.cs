@@ -11,6 +11,7 @@ public class MovementController : MonoBehaviour
     public Vector2 CurrentVelocity { get; private set; }
     public float Angle { get; private set; }
     public float SpeedPercent { get; private set; } // 0..1
+    [SerializeField] private TakeDamageBehaviour _takeDamageBehaviour;
 
     private void Awake()
     {

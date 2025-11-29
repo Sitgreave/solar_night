@@ -17,6 +17,16 @@ namespace DefaultNamespace.Enemy
             _spriteRenderer.sprite = statsData.Sprite;
             MovementController.Initialize(StatsData.Speed);
             Follower.Initialize(playerEntity.playerMovement.transform, statsData.AttackRange);
+            TakeDamageBehaviour.Initialize(statsData.Health);
+            TakeDamageBehaviour.OnDeath += OnDead;
+        }
+
+        private void OnDead()
+        {
+            Follower.enabled = false;
+            MovementController.enabled = false;
+            TakeDamageBehaviour.OnDeath -= OnDead;
+            TakeDamageBehaviour.enabled = false;
         }
     }
 }

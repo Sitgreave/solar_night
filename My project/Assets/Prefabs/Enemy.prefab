@@ -112,7 +112,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TakeDamageBehaviour
   _maxHealth: 100
   _health: 100
-  _isPlayer: 0
 --- !u!114 &3813453677100607076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,6 +133,7 @@ MonoBehaviour:
   AllyMask:
     serializedVersion: 2
     m_Bits: 64
+  _enemyEntity: {fileID: 5542150229378668278}
 --- !u!50 &5921613583097241366
 Rigidbody2D:
   serializedVersion: 5
@@ -219,9 +219,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebe2f915ea9a48d89a51639669aff68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.MobStateController
+  _damageImpactTime: 0.1
+  _knockbackForce: 0.02
+  _damageKnockbackFactor: 0.15
+  _knockbackDuration: 0.08
+  _timeToRemoveBody: 0.4
   _takeDamageBehaviour: {fileID: 2280882934537427632}
-  _timeToRemoveBody: 3
-  _damageImactTime: 0.5
   _body: {fileID: 2357200687509726261}
   _bodySprite: {fileID: 5820809809974159613}
 --- !u!114 &7063337993163132880
@@ -239,6 +242,7 @@ MonoBehaviour:
   MoveSpeed: 5
   Acceleration: 12
   Deceleration: 16
+  _takeDamageBehaviour: {fileID: 2280882934537427632}
 --- !u!114 &2262282634189927839
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -14,6 +14,8 @@ namespace Player.WeaponCreation
             _currentPlayer = Instantiate(_playerPrefab);
             _currentPlayer.WeaponPositionController.Init(_currentPlayer.playerMovement.transform);
             _currentPlayer.WeaponPositionController.AddWeapon(PlayerStats.WeaponIds);
+            _currentPlayer.playerMovement.Initialize(PlayerStats.MoveSpeed);
+            _currentPlayer.TakeDamageBehaviour.Initialize(PlayerStats.MaxHealth);
             _camera.Follow = _currentPlayer.transform;
         }
 

@@ -48,8 +48,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StandardRangeWeapon
   _interval: 0.2
   _animationTime: 0
-  _damage: 5
-  _impulseForce: 25
+  _damage: 2
+  _impulseForce: 15
   _bulletPrefab: {fileID: -3476640315609405246, guid: 57340b3f77d97ec42a8db814d5a1bb87, type: 3}
   _playerFollowSpeed: 10
   _distanceFromPlayer: 1.61
@@ -61,7 +61,7 @@ MonoBehaviour:
   _scalePunch: 0.1
   _scaleDuration: 0.08
   _precreateBulletCount: 20
-  _lifeTime: 3
+  _lifeTime: 0.4
   _orientation: 0
   _outputPoint: {fileID: 7454865433414832091}
 --- !u!212 &1452867419630315643

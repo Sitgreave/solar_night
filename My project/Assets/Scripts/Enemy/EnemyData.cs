@@ -9,10 +9,10 @@ namespace DefaultNamespace.Enemy
     {
         public EMobNames Id;
         public float Speed;
-        public float AttackDamage;
+        public int AttackDamage;
         public Sprite Sprite;
-        public float Health;
-        public float ContactDamage;
+        public int Health;
+        public int ContactDamage;
         public float AttackDelay;
         public float AttackRange;
         public EAttackType AttackType;

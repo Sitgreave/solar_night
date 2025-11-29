@@ -21,7 +21,7 @@ public class StandardRangeWeapon : WeaponBehaviour
     private Vector3 _baseLocalPos;
     private Vector3 _baseLocalScale;
 
-    private void Start()
+    private void Awake()
     {
         _baseLocalPos = transform.localPosition;
         _baseLocalScale = transform.localScale;

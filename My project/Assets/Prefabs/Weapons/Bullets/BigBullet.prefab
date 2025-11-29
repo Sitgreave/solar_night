@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
-  m_Color: {r: 0.05882353, g: 0.43529412, b: 0.44313726, a: 1}
+  m_Color: {r: 0.14407252, g: 0.8037735, b: 0.7694209, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -105,6 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c78dd0c8ddc241ed8299bd512da6fa61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
+  _collider: {fileID: -3370134522489944450}
 --- !u!50 &-8284851027796659286
 Rigidbody2D:
   serializedVersion: 5
