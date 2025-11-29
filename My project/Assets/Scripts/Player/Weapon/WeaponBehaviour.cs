@@ -1,6 +1,7 @@
 using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public abstract class WeaponBehaviour : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public abstract class WeaponBehaviour : MonoBehaviour
     [SerializeField] private Bullet _bulletPrefab;
     [SerializeField] private float _playerFollowSpeed = 10f;
     [SerializeField] private float _distanceFromPlayer = 1.2f;
-    [SerializeField] private bool _controlledByPlayer;
+    [FormerlySerializedAs("_controlledByPlayer")] [SerializeField] protected bool ControlledByPlayer;
     public float AngleOffset;
     protected Bullet BulletPrefab => _bulletPrefab;
     private bool _isReloading;
@@ -21,9 +22,18 @@ public abstract class WeaponBehaviour : MonoBehaviour
     public float PlayerFollowSpeed => _playerFollowSpeed;
     protected abstract void Attack();
 
+    private void Awake()
+    {
+        if (!ControlledByPlayer) return;
+
+        var damageMultiplied = _damage * PlayerStats.DamageMultiplier;
+        _damage = (int)damageMultiplied;
+        _interval /= PlayerStats.AttackSpeedMultiplier;
+    }
+
     private void Update()
     {
-        if (!_controlledByPlayer) return;
+        if (!ControlledByPlayer) return;
 
         if (Input.GetMouseButton(0) && !_isReloading)
         {
@@ -47,5 +57,4 @@ public abstract class WeaponBehaviour : MonoBehaviour
 
         _isReloading = false;
     }
-
 }
