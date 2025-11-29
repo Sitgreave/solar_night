@@ -46,16 +46,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6fa0983097ad044381a1a415b19cbae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StandardRangeWeapon
-  _interval: 0.3
+  _interval: 0.2
   _animationTime: 0
-  _damage: 10
+  _damage: 5
   _impulseForce: 25
   _bulletPrefab: {fileID: -3476640315609405246, guid: 57340b3f77d97ec42a8db814d5a1bb87, type: 3}
   _playerFollowSpeed: 10
-  _distanceFromPlayer: -1.61
+  _distanceFromPlayer: 1.61
   AngleOffset: 0
   _precreateBulletCount: 20
   _lifeTime: 3
+  _orientation: 0
   _outputPoint: {fileID: 7454865433414832091}
 --- !u!212 &1452867419630315643
 SpriteRenderer:
@@ -139,10 +140,10 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6643470829842628483}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.28508213, w: 0.9585032}
-  m_LocalPosition: {x: 0.254, y: 0.223, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.267, y: 0.102, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 841519609582768529}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 33.128}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

@@ -4,6 +4,7 @@ public class StandardRangeWeapon : WeaponBehaviour
 {
     [SerializeField] private int _precreateBulletCount = 100;
     [SerializeField] private float _lifeTime = 2f;
+    [SerializeField] private ESide _orientation = ESide.Right;
     [SerializeField] private Transform _outputPoint;
     private CustomObjectPool<Bullet> _pool;
 
@@ -29,6 +30,7 @@ public class StandardRangeWeapon : WeaponBehaviour
         bullet.transform.rotation = transform.rotation;
 
         bullet.Init(_pool);
-        bullet.Fire(_outputPoint.right, _outputPoint.position, Impulse, _lifeTime, Damage);
+        var side = _orientation == ESide.Left ? _outputPoint.right : -_outputPoint.right;
+        bullet.Fire(side, _outputPoint.position, Impulse, _lifeTime, Damage);
     }
 }
