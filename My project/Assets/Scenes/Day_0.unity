@@ -1040,6 +1040,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spawners
       objectReference: {fileID: 0}
+    - target: {fileID: 3695413188241438454, guid: 444ca58a51e20734291ff62290764e98, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -14.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3819781242281619211, guid: 444ca58a51e20734291ff62290764e98, type: 3}
+      propertyPath: _prefab
+      value: 
+      objectReference: {fileID: 7279273210205749642, guid: cfdb0c50670a8364e855e0fe565164c9, type: 3}
     - target: {fileID: 3975389633513419162, guid: 444ca58a51e20734291ff62290764e98, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.72737
@@ -1080,6 +1088,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4750400335320967451, guid: 444ca58a51e20734291ff62290764e98, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 18.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 5232931187268669431, guid: 444ca58a51e20734291ff62290764e98, type: 3}
+      propertyPath: _prefab
+      value: 
+      objectReference: {fileID: 7279273210205749642, guid: cfdb0c50670a8364e855e0fe565164c9, type: 3}
+    - target: {fileID: 6677222067141473214, guid: 444ca58a51e20734291ff62290764e98, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 24.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7274073109481256970, guid: 444ca58a51e20734291ff62290764e98, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -21.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409285986926511646, guid: 444ca58a51e20734291ff62290764e98, type: 3}
+      propertyPath: _prefab
+      value: 
+      objectReference: {fileID: 7279273210205749642, guid: cfdb0c50670a8364e855e0fe565164c9, type: 3}
+    - target: {fileID: 8635303875367191017, guid: 444ca58a51e20734291ff62290764e98, type: 3}
+      propertyPath: _prefab
+      value: 
+      objectReference: {fileID: 7279273210205749642, guid: cfdb0c50670a8364e855e0fe565164c9, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

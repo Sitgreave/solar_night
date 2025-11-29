@@ -22,6 +22,7 @@ namespace Player
             _takeDamageBehaviour.enabled = true;
             _playerMovement.enabled = true;
             MobStateController.enabled = true;
+            //
         }
 
         private void OnDead()
