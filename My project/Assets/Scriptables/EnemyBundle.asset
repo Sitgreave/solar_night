@@ -23,6 +23,8 @@ MonoBehaviour:
     AttackRange: 0
     AttackType: 0
     WeaponName: 0
+    ChargeSpeed: 15
+    ChargeTime: 1.5
   - Id: 1
     Speed: 4
     AttackDamage: 5
@@ -33,16 +35,20 @@ MonoBehaviour:
     AttackRange: 10
     AttackType: 1
     WeaponName: 2
+    ChargeSpeed: 15
+    ChargeTime: 1.5
   - Id: 2
     Speed: 3
     AttackDamage: 0
     Sprite: {fileID: 1314926691516020135, guid: 1b4733ad018a2e34a8362e1879567fab, type: 3}
     Health: 100
     ContactDamage: 10
-    AttackDelay: 2
-    AttackRange: 7
+    AttackDelay: 1.5
+    AttackRange: 15
     AttackType: 0
     WeaponName: 0
+    ChargeSpeed: 400
+    ChargeTime: 1
   - Id: 3
     Speed: 8
     AttackDamage: 2
@@ -53,3 +59,5 @@ MonoBehaviour:
     AttackRange: 2
     AttackType: 2
     WeaponName: 0
+    ChargeSpeed: 15
+    ChargeTime: 1.5

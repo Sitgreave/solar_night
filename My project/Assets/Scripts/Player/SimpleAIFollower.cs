@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class SimpleAIFollower : MonoBehaviour
 {
-    public Transform Target; // основная цель (игрок)
+    public Transform Target;
     public float MoveSpeed = 2f;
     [Header("Distances")] public float FollowRange = 6f;
     public float StopDistance = 1.2f;
@@ -32,9 +32,13 @@ public class SimpleAIFollower : MonoBehaviour
         StopDistance = stopDistance;
     }
 
-    private async void Update()
+    private async void FixedUpdate()
     {
-        if (_locked) return; // freeze для attack lock
+        if (_locked)
+        {
+            _input.TargetPoint = _rb.position; // стоп
+            return;
+        }
 
         if (Target == null && !_hasForcedTarget)
         {
@@ -44,27 +48,22 @@ public class SimpleAIFollower : MonoBehaviour
 
         var selfPos = _rb.position;
 
-        // ↓ выбираем цель: либо игрок, либо вручную заданная координата
-        var targetPos =
-                _hasForcedTarget
-                        ? _forcedTarget
-                        : (Vector2)Target.position;
+        Vector2 targetPos = _hasForcedTarget ? _forcedTarget : (Vector2)Target.position;
 
         var dist = Vector2.Distance(selfPos, targetPos);
 
-        // ---- STOP-DISTANCE ----
+        // STOP DISTANCE
         if (dist <= StopDistance)
         {
             _input.TargetPoint = selfPos;
 
-            // если бот дошёл до принудительной точки → сбрасываем цель
             if (_hasForcedTarget)
                 _hasForcedTarget = false;
 
-            // атака только в режиме follow
             if (!_hasForcedTarget && _attackModule != null)
             {
                 _locked = true;
+                _input.TargetPoint = Vector2.negativeInfinity;
                 await _attackModule.Attack();
                 _locked = false;
             }
@@ -72,18 +71,12 @@ public class SimpleAIFollower : MonoBehaviour
             return;
         }
 
-        // ---- AVOIDANCE ----
+        // Avoidance
         var avoid = ComputeAvoidance();
-
-        // итоговая точка направления
         var desiredPoint = targetPos + avoid;
 
+        // ВАЖНО: только ставим TargetPoint — не двигаем Rigidbody
         _input.TargetPoint = desiredPoint;
-
-        // движение только через Rigidbody2D
-        var dir = _input.GetMoveDirection();
-        var newPos = selfPos + dir * (MoveSpeed * Time.deltaTime);
-        _rb.MovePosition(newPos);
     }
 
     private Vector2 ComputeAvoidance()
@@ -95,7 +88,8 @@ public class SimpleAIFollower : MonoBehaviour
                 AllyMask
         );
 
-        if (count == 0) return Vector2.zero;
+        if (count == 0)
+            return Vector2.zero;
 
         var self = _rb.position;
         var result = Vector2.zero;
@@ -115,17 +109,5 @@ public class SimpleAIFollower : MonoBehaviour
         }
 
         return result * AvoidStrength;
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, FollowRange);
-
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, StopDistance);
-
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, AvoidRadius);
     }
 }

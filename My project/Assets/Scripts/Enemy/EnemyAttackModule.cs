@@ -36,7 +36,7 @@ public class EnemyAttackModule : MonoBehaviour
         switch (attackType)
         {
             case EAttackType.Charge:
-                _attackModule = new ChargeAttack(_rb, _statsData.ChargeSpeed, _statsData.AttackDelay);
+                _attackModule = new ChargeAttack(_rb);
                 break;
 
             case EAttackType.Shot:
