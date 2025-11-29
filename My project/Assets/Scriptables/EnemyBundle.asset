@@ -16,7 +16,7 @@ MonoBehaviour:
   - Id: 0
     Speed: 3
     AttackDamage: 0
-    Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+    Sprite: {fileID: 5690595477483399354, guid: 5b51fc849a122db47bcf26cdb9bd460b, type: 3}
     Health: 20
     ContactDamage: 3
     AttackDelay: 5
@@ -26,7 +26,7 @@ MonoBehaviour:
   - Id: 1
     Speed: 4
     AttackDamage: 5
-    Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+    Sprite: {fileID: -4081525640384377265, guid: 4aa107c33cf22f3448110ca84e8d9b1a, type: 3}
     Health: 5
     ContactDamage: 3
     AttackDelay: 3
@@ -36,7 +36,7 @@ MonoBehaviour:
   - Id: 2
     Speed: 3
     AttackDamage: 0
-    Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+    Sprite: {fileID: 1314926691516020135, guid: 1b4733ad018a2e34a8362e1879567fab, type: 3}
     Health: 100
     ContactDamage: 10
     AttackDelay: 2
