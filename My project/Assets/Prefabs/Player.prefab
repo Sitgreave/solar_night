@@ -132,6 +132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d79690ecc5e00e24badc307b37648076, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPositionController
+  _playerSprite: {fileID: 7547158070180760309}
   _prefabsBundle: {fileID: 11400000, guid: a38567a3e84080044ae821af2f249a71, type: 2}
 --- !u!114 &3250013997833023235
 MonoBehaviour:
@@ -147,6 +148,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.MobStateController
   _damageImpactTime: 0.2
   _knockbackForce: 0.01
+  _damageKnockbackFactor: 0.015
   _knockbackDuration: 0.02
   _timeToRemoveBody: 5
   _takeDamageBehaviour: {fileID: 7083952566905137678}

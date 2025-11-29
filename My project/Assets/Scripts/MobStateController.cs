@@ -39,22 +39,6 @@ namespace DefaultNamespace
             _takeDamageBehaviour.OnTakeDamage -= DamageImpact;
         }
 
-        private void Update()
-        {
-            if (_inputProvider == null) return;
-
-            var dir = _inputProvider.GetMoveDirection();
-            SetLookDirection(dir);
-        }
-
-        private void SetLookDirection(Vector2 lookDir)
-        {
-            if (lookDir.sqrMagnitude < 0.0001f)
-                return;
-
-            _bodySprite.flipX = lookDir.x > 0;
-        }
-
         // ----------- DAMAGE IMPACT + KNOCKBACK -----------
         private void DamageImpact(float damage, Vector2 hitDirection)
         {
@@ -93,13 +77,14 @@ namespace DefaultNamespace
             var target = start + (Vector3)(hitDir * force);
 
             DOTween.Kill($"{gameObject.GetHashCode()}_knock");
+            var rb = _body.attachedRigidbody;
 
-            transform.DOMove(target, _knockbackDuration)
+            rb.DOMove(target, _knockbackDuration)
                     .SetEase(Ease.OutQuad)
                     .SetId($"{gameObject.GetHashCode()}_knock")
                     .OnComplete(() =>
                     {
-                        transform.DOMove(start, _knockbackDuration * 0.7f)
+                        rb.DOMove(start, _knockbackDuration * 0.7f)
                                 .SetEase(Ease.OutQuad)
                                 .SetId($"{gameObject.GetHashCode()}_knock");
                     });

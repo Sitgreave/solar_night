@@ -5,6 +5,7 @@ using UnityEngine;
 public class WeaponPositionController : MonoBehaviour
 {
     private readonly List<WeaponBehaviour> _weapons = new();
+    [SerializeField] private SpriteRenderer _playerSprite;
     private Transform _playerTransform;
     [SerializeField] private WeaponPrefabsBundle _prefabsBundle;
     private Camera _cam;
@@ -43,6 +44,21 @@ public class WeaponPositionController : MonoBehaviour
         var dir = (mouseWorld - _playerTransform.position).normalized;
         var angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
+        // ------------------
+        // PLAYER FLIP LOGIC
+        // ------------------
+        const float deadZone = 0.05f; // чтобы не дёргалось у центра
+
+        _playerSprite.flipX = dir.x switch
+        {
+                > deadZone => true,
+                < -deadZone => false,
+                _ => _playerSprite.flipX
+        };
+
+        // ------------------
+        // WEAPON FOLLOW LOGIC
+        // ------------------
         foreach (var weapon in _weapons)
         {
             var distance = weapon.DistanceFromPlayer;
