@@ -55,7 +55,7 @@ MonoBehaviour:
   _distanceFromPlayer: 1.61
   AngleOffset: 0
   _enablePositionRecoil: 1
-  _recoilDistance: 0.005
+  _recoilDistance: 0.1
   _recoilDuration: 0.2
   _enableScaleRecoil: 0
   _scalePunch: 0.1
