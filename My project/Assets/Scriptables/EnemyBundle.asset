@@ -22,6 +22,7 @@ MonoBehaviour:
     AttackDelay: 5
     AttackRange: 0
     AttackType: 0
+    WeaponName: 0
   - Id: 1
     Speed: 4
     AttackDamage: 5
@@ -29,8 +30,9 @@ MonoBehaviour:
     Health: 5
     ContactDamage: 3
     AttackDelay: 3
-    AttackRange: 5
+    AttackRange: 10
     AttackType: 1
+    WeaponName: 2
   - Id: 2
     Speed: 3
     AttackDamage: 0
@@ -40,6 +42,7 @@ MonoBehaviour:
     AttackDelay: 2
     AttackRange: 7
     AttackType: 0
+    WeaponName: 0
   - Id: 3
     Speed: 8
     AttackDamage: 2
@@ -49,3 +52,4 @@ MonoBehaviour:
     AttackDelay: 0.5
     AttackRange: 2
     AttackType: 2
+    WeaponName: 0

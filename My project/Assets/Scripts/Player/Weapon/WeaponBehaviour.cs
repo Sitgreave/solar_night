@@ -1,7 +1,6 @@
 using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public abstract class WeaponBehaviour : MonoBehaviour
 {
@@ -12,7 +11,8 @@ public abstract class WeaponBehaviour : MonoBehaviour
     [SerializeField] private Bullet _bulletPrefab;
     [SerializeField] private float _playerFollowSpeed = 10f;
     [SerializeField] private float _distanceFromPlayer = 1.2f;
-    public float AngleOffset; 
+    [SerializeField] private bool _controlledByPlayer;
+    public float AngleOffset;
     protected Bullet BulletPrefab => _bulletPrefab;
     private bool _isReloading;
     protected int Damage => _damage;
@@ -23,14 +23,18 @@ public abstract class WeaponBehaviour : MonoBehaviour
 
     private void Update()
     {
+        if (!_controlledByPlayer) return;
+
         if (Input.GetMouseButton(0) && !_isReloading)
         {
             PerformAttack().Forget();
         }
     }
 
-    private async UniTaskVoid PerformAttack()
+    public async UniTask PerformAttack()
     {
+        if (_isReloading) return;
+
         _isReloading = true;
 
         if (_animationTime > 0)
@@ -43,4 +47,5 @@ public abstract class WeaponBehaviour : MonoBehaviour
 
         _isReloading = false;
     }
+
 }

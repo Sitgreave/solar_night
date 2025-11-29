@@ -9,6 +9,7 @@ public class SpawnerController : MonoBehaviour
     [SerializeField] private List<MobSpawner> _spawnPoints;
     [SerializeField] private EnemyBundle _enemyBundle;
     [SerializeField] private PlayerSpawner _playerSpawner;
+  
 
     public EnemyEntity Spawn(EMobNames mobName)
     {

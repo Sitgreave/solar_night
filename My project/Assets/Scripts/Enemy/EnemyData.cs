@@ -16,6 +16,7 @@ namespace DefaultNamespace.Enemy
         public float AttackDelay;
         public float AttackRange;
         public EAttackType AttackType;
+        public EWeaponName WeaponName;
     }
 
     [Serializable]
@@ -40,5 +41,6 @@ namespace DefaultNamespace.Enemy
         Charge,
         Shot,
         Aura,
+        NoneSpecial,
     }
 }

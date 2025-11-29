@@ -17,6 +17,7 @@ namespace Player.WeaponCreation
             _currentPlayer.playerMovement.Initialize(PlayerStats.MoveSpeed);
             _currentPlayer.TakeDamageBehaviour.Initialize(PlayerStats.MaxHealth);
             _camera.Follow = _currentPlayer.transform;
+            _currentPlayer.Initialize();
         }
 
         public bool TryGetPlayer(out PlayerEntity player)

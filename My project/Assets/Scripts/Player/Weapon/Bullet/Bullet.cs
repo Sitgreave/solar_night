@@ -15,6 +15,7 @@ public class Bullet : MonoBehaviour
     private bool _isDead;
     private Vector3 _originalScale;
     [SerializeField] private Collider2D _collider;
+    [SerializeField] private LayerMask _damageableMask;
 
     private void Awake()
     {
@@ -25,13 +26,11 @@ public class Bullet : MonoBehaviour
     {
         _pool = pool;
 
-        // Сбрасываем состояние
         _isDead = false;
         _speed = 0;
         _dir = Vector2.zero;
 
         transform.localScale = _originalScale;
-
         _collider.enabled = true;
 
         _cts?.Cancel();
@@ -60,7 +59,6 @@ public class Bullet : MonoBehaviour
         MoveLoop(_cts.Token).Forget();
     }
 
-    // ---------------- MOVEMENT ----------------
     private async UniTaskVoid MoveLoop(CancellationToken token)
     {
         float t = 0;
@@ -86,37 +84,35 @@ public class Bullet : MonoBehaviour
             Despawn();
     }
 
-    // ---------------- HIT LOGIC ----------------
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (_isDead) return;
 
-        if (other.CompareTag("Enemy"))
-        {
-            var takeDamage = other.GetComponent<TakeDamageBehaviour>();
+        // ----- LayerMask вместо тега -----
+        if (((1 << other.gameObject.layer) & _damageableMask) == 0)
+            return;
 
-            if (takeDamage == null) return;
-            var hitDirection = other.transform.position - transform.position;
-            takeDamage.GetDamage(_damage, hitDirection);
-            HitAndDespawn().Forget();
-        }
+        var takeDamage = other.GetComponent<TakeDamageBehaviour>();
+        if (takeDamage == null) return;
+
+        var hitDirection = other.transform.position - transform.position;
+
+        takeDamage.GetDamage(_damage, hitDirection);
+        HitAndDespawn().Forget();
     }
 
-    // ---------------- DEATH LOGIC ----------------
     private async UniTaskVoid HitAndDespawn()
     {
         if (_isDead) return;
 
         _isDead = true;
 
-        // Отключаем движение мгновенно
         _speed = .01f;
         _collider.enabled = false;
         _cts?.Cancel();
 
         try
         {
-            // Анимация разрушения (если объект уже не выключен)
             if (gameObject.activeInHierarchy)
                 await transform.DOScale(0.2f, 0.15f).AsyncWaitForCompletion();
         }
@@ -131,13 +127,11 @@ public class Bullet : MonoBehaviour
     {
         if (!gameObject.activeSelf) return;
 
-        // Перестраховка
         _cts?.Cancel();
-
         gameObject.SetActive(false);
         _pool.Return(this);
     }
-    
+
     private void OnDisable()
     {
         _cts?.Cancel();

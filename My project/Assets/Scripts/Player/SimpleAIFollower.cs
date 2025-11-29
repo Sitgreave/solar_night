@@ -16,10 +16,8 @@ public class SimpleAIFollower : MonoBehaviour
     private AIInputProvider _input;
     private Rigidbody2D _rb;
     private static readonly Collider2D[] _buffer = new Collider2D[12];
-    
     private bool _hasForcedTarget;
     private Vector2 _forcedTarget;
-    
     private bool _locked;
 
     private void Awake()
@@ -33,7 +31,6 @@ public class SimpleAIFollower : MonoBehaviour
         Target = target;
         StopDistance = stopDistance;
     }
-    
 
     private async void Update()
     {
@@ -68,7 +65,7 @@ public class SimpleAIFollower : MonoBehaviour
             if (!_hasForcedTarget && _attackModule != null)
             {
                 _locked = true;
-                //await _attackModule.Attack();
+                await _attackModule.Attack();
                 _locked = false;
             }
 

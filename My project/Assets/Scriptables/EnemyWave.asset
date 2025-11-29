@@ -18,10 +18,12 @@ MonoBehaviour:
       Weight: 10
       CountLimit: 0
     - EnemyId: 1
-      Weight: 10
+      Weight: 4
       CountLimit: 0
     EnemiesCount: 30
     WavePowerMultiplier: 1
+    StageDelay: 5
+    MobPerStage: 5
   - Enemies:
     - EnemyId: 0
       Weight: 10
@@ -34,3 +36,5 @@ MonoBehaviour:
       CountLimit: 0
     EnemiesCount: 30
     WavePowerMultiplier: 1
+    StageDelay: 5
+    MobPerStage: 5

@@ -20,6 +20,7 @@ public class StandardRangeWeapon : WeaponBehaviour
     private Tween _scaleTween;
     private Vector3 _baseLocalPos;
     private Vector3 _baseLocalScale;
+   
 
     private void Awake()
     {
