@@ -43,14 +43,10 @@ public class StandardRangeWeapon : WeaponBehaviour
     protected override void Attack()
     {
         PlayRecoil();
-<<<<<<< HEAD
         AudioPlayer.Play(EBankTypes.PistolShot);
-        var bullet = _pool.Rent();
-=======
 
         var bulletCount = Mathf.Max(1, PlayerStats.BulletsAmount);
         var through = Mathf.Max(0, PlayerStats.BulletThrought);
->>>>>>> 09c6b07337a12650102427295737b696911a60e7
 
         // направление "вперёд"
         Vector2 baseDir = _orientation == ESide.Left
