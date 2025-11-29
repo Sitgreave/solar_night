@@ -14,13 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.Enemy.WaveBundle
   Waves:
   - Enemies:
-    - EnemyId: 2
-      Weight: 4
+    - EnemyId: 0
+      Weight: 10
       CountLimit: 0
-    EnemiesCount: 1
+    - EnemyId: 1
+      Weight: 5
+      CountLimit: 0
+    - EnemyId: 2
+      Weight: 2
+      CountLimit: 0
+    EnemiesCount: 30
     WavePowerMultiplier: 1
-    StageDelay: 5
-    MobPerStage: 5
+    StageDelay: 6
+    MobPerStage: 3
   - Enemies:
     - EnemyId: 0
       Weight: 10

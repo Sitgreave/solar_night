@@ -24,6 +24,8 @@ namespace DefaultNamespace.Enemy
             EnemyAttackModule.Initialize(statsData, playerEntity);
             EnemyWeaponAimController.Initialize(playerEntity.playerMovement.transform);
             DamagableCollision.Initialize(statsData);
+            var animator = gameObject.AddComponent<Animator>();
+            animator.runtimeAnimatorController = StatsData.AnimatorOverrideController;
             TakeDamageBehaviour.OnDeath += OnDead;
         }
 
