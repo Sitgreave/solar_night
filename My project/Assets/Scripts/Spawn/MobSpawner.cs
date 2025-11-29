@@ -1,13 +1,15 @@
 using DefaultNamespace.Enemy;
 using Player;
+using Player.WeaponCreation;
 using UnityEngine;
 
 public class MobSpawner : MonoBehaviour
 {
     private CustomObjectPool<EnemyEntity> _enemyPool;
     [Header("Prefab")] [SerializeField] private EnemyEntity _prefab;
-    [Header("Spawn Area")] [SerializeField] private Vector2 _areaSize = new Vector2(4f, 4f);
-  
+    [Header("Spawn Area")] [SerializeField]
+    private Vector2 _areaSize = new Vector2(4f, 4f);
+
     private void Start()
     {
         _enemyPool = new CustomObjectPool<EnemyEntity>(_prefab, GlobalTrash.Instance.Transform, 5);

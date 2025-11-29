@@ -12,7 +12,8 @@ public abstract class WeaponBehaviour : MonoBehaviour
     [SerializeField] private Bullet _bulletPrefab;
     [SerializeField] private float _playerFollowSpeed = 10f;
     [SerializeField] private float _distanceFromPlayer = 1.2f;
-    public float AngleOffset; 
+    [FormerlySerializedAs("_controlledByPlayer")] [SerializeField] protected bool ControlledByPlayer;
+    public float AngleOffset;
     protected Bullet BulletPrefab => _bulletPrefab;
     private bool _isReloading;
     protected int Damage => _damage;
@@ -21,16 +22,29 @@ public abstract class WeaponBehaviour : MonoBehaviour
     public float PlayerFollowSpeed => _playerFollowSpeed;
     protected abstract void Attack();
 
+    private void Awake()
+    {
+        if (!ControlledByPlayer) return;
+
+        var damageMultiplied = _damage * PlayerStats.DamageMultiplier;
+        _damage = (int)damageMultiplied;
+        _interval /= PlayerStats.AttackSpeedMultiplier;
+    }
+
     private void Update()
     {
+        if (!ControlledByPlayer) return;
+
         if (Input.GetMouseButton(0) && !_isReloading)
         {
             PerformAttack().Forget();
         }
     }
 
-    private async UniTaskVoid PerformAttack()
+    public async UniTask PerformAttack()
     {
+        if (_isReloading) return;
+
         _isReloading = true;
 
         if (_animationTime > 0)

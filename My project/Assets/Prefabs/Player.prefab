@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 8547081043239295703}
   - component: {fileID: 4426531223205330515}
   - component: {fileID: 3434204959950954932}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120,6 +120,7 @@ MonoBehaviour:
   _playerMovement: {fileID: 4426531223205330515}
   _weaponPositionController: {fileID: 5836518471737605835}
   _takeDamageBehaviour: {fileID: 7083952566905137678}
+  _mobStateController: {fileID: 3250013997833023235}
 --- !u!114 &5836518471737605835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,10 +148,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.MobStateController
   _damageImpactTime: 0.2
-  _knockbackForce: 0.01
-  _damageKnockbackFactor: 0.015
-  _knockbackDuration: 0.02
-  _timeToRemoveBody: 5
+  _knockbackForce: 0
+  _damageKnockbackFactor: 0
+  _knockbackDuration: 0
+  _timeToRemoveBody: 2
   _takeDamageBehaviour: {fileID: 7083952566905137678}
   _body: {fileID: 9179725376306756521}
   _bodySprite: {fileID: 7547158070180760309}
@@ -166,8 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8badb69b675511d419da9a70a2ea8656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TakeDamageBehaviour
-  _maxHealth: 100
-  _health: 100
+  _invulnerabilityTime: 0.2
 --- !u!114 &8547081043239295703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,7 +221,7 @@ GameObject:
   - component: {fileID: 7056554933788622516}
   - component: {fileID: 7547158070180760309}
   - component: {fileID: 3976177178645869014}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: View
   m_TagString: Untagged
   m_Icon: {fileID: 0}

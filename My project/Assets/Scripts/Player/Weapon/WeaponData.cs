@@ -5,7 +5,7 @@ namespace Player.WeaponCreation
     [Serializable]
     public class WeaponData
     {
-        public string Id;
+        public EWeaponName Id;
         public WeaponBehaviour Prefab;
     }
 }

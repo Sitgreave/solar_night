@@ -20,13 +20,13 @@ public class WeaponPositionController : MonoBehaviour
         _cam = Camera.main;
     }
 
-    public void AddWeapon(string id)
+    public void AddWeapon(EWeaponName id)
     {
         var prefab = _prefabsBundle.GetBehaviour(id);
         _weapons.Add(Instantiate(prefab, _playerTransform));
     }
 
-    public void AddWeapon(List<string> ids)
+    public void AddWeapon(List<EWeaponName> ids)
     {
         foreach (var id in ids)
         {
