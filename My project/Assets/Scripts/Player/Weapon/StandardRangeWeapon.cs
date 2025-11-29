@@ -3,6 +3,7 @@ using DG.Tweening;
 
 public class StandardRangeWeapon : WeaponBehaviour
 {
+    [SerializeField] AudioBankPlayer AudioPlayer;
     [Header("Recoil Settings")] [SerializeField]
     private bool _enablePositionRecoil = true;
     [SerializeField] private float _recoilDistance = 0.05f;
@@ -39,7 +40,7 @@ public class StandardRangeWeapon : WeaponBehaviour
     protected override void Attack()
     {
         PlayRecoil();
-
+        AudioPlayer.Play(EBankTypes.PistolShot);
         var bullet = _pool.Rent();
 
         bullet.transform.position = transform.position;

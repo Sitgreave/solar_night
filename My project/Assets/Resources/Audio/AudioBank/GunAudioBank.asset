@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e58875f2182a33448a9a140944eb09a, type: 3}
+  m_Name: GunAudioBank
+  m_EditorClassIdentifier: Assembly-CSharp::ProceduralSoundBank
+  sounds:
+  - name: 0
+    useRandom: 1
+    clips:
+    - {fileID: 8300000, guid: 7cd3aafa3ce673f4aa886071870a1134, type: 3}
+    - {fileID: 8300000, guid: 6620ffa29312a5549b066595696f39b2, type: 3}
+    minPitch: 1
+    maxPitch: 1.1
