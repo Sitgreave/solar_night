@@ -17,9 +17,15 @@ public class SimpleAIFollower : MonoBehaviour
         _input = GetComponent<AIInputProvider>();
     }
 
+    public void Initialize(Transform target, float stopDistance)
+    {
+        Target = target;
+        StopDistance = stopDistance;
+    }
+
     private void Update()
     {
-        if (!Target)
+        if (Target == null)
         {
             _input.TargetPoint = Vector2.negativeInfinity;
             return;

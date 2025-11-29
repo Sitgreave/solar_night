@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Player.WeaponCreation
 {
-    public class PlayerEntryPoint : MonoBehaviour
+    public class PlayerSpawner : MonoBehaviour
     {
         [SerializeField] private PlayerEntity _playerPrefab;
         [SerializeField] private CinemachineCamera _camera;
@@ -15,6 +15,18 @@ namespace Player.WeaponCreation
             _currentPlayer.WeaponPositionController.Init(_currentPlayer.playerMovement.transform);
             _currentPlayer.WeaponPositionController.AddWeapon(PlayerStats.WeaponIds);
             _camera.Follow = _currentPlayer.transform;
+        }
+
+        public bool TryGetPlayer(out PlayerEntity player)
+        {
+            if (_currentPlayer == null)
+            {
+                player = null;
+                return false;
+            }
+
+            player = _currentPlayer;
+            return true;
         }
     }
 }

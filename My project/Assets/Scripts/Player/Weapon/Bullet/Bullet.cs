@@ -9,7 +9,7 @@ public class Bullet : MonoBehaviour
     private Vector2 _dir;
     private float _speed;
     private float _lifeTime;
-    private float _damage;
+    private int _damage;
     private CustomObjectPool<Bullet> _pool;
     private bool _isDisposed;
     private CancellationTokenSource _cts;
@@ -30,7 +30,7 @@ public class Bullet : MonoBehaviour
         _isDisposed = false;
     }
 
-    public void Fire(Vector2 direction, Vector2 pos, float speed, float lifeTime, float damage)
+    public void Fire(Vector2 direction, Vector2 pos, float speed, float lifeTime, int damage)
     {
         transform.position = pos;
         _dir = direction.normalized;

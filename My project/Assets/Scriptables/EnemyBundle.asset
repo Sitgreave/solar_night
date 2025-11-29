@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b217976447fa41d995933dbb78532e1e, type: 3}
+  m_Name: EnemyBundle
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.Enemy.EnemyBundle
+  Enemies:
+  - Id: 0
+    Speed: 3
+    AttackDamage: 0
+    Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+    Health: 20
+    ContactDamage: 3
+    AttackDelay: 5
+    AttackRange: 0
+    AttackType: 0
+  - Id: 1
+    Speed: 4
+    AttackDamage: 5
+    Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+    Health: 5
+    ContactDamage: 3
+    AttackDelay: 3
+    AttackRange: 5
+    AttackType: 1
+  - Id: 2
+    Speed: 3
+    AttackDamage: 0
+    Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+    Health: 100
+    ContactDamage: 10
+    AttackDelay: 2
+    AttackRange: 7
+    AttackType: 0
+  - Id: 3
+    Speed: 8
+    AttackDamage: 2
+    Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+    Health: 30
+    ContactDamage: 5
+    AttackDelay: 0.5
+    AttackRange: 2
+    AttackType: 2

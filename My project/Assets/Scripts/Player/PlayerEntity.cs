@@ -9,5 +9,6 @@ namespace Player
         
         public MovementController playerMovement => _playerMovement;
         public WeaponPositionController WeaponPositionController => _weaponPositionController;
+        
     }
 }

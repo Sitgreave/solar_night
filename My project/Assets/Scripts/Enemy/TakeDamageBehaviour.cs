@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class TakeDamageBehaviour : MonoBehaviour
 {
-    [SerializeField] private float _maxHealth = 100f;
-    [SerializeField] private float _health = 100f;
+    [SerializeField] private int _maxHealth = 100;
+    [SerializeField] private int _health = 100;
     [SerializeField] private bool _isPlayer;
     public event Action<float> OnTakeDamage;
     public event Action OnDeath;
@@ -13,13 +13,20 @@ public class TakeDamageBehaviour : MonoBehaviour
     {
         if (_isPlayer)
         {
-            _maxHealth *= PlayerStats.MaxHealthMultiplier;
+            var maxHealth = _maxHealth * PlayerStats.MaxHealthMultiplier;
+            _maxHealth = (int)maxHealth;
         }
 
         _health = _maxHealth;
     }
 
-    public void GetDamage(float damage)
+    public void Initialize(int maxHealth)
+    {
+        _health = maxHealth;
+        _maxHealth = maxHealth;
+    }
+
+    public void GetDamage(int damage)
     {
         if (_health <= 0f) return;
 
@@ -30,5 +37,11 @@ public class TakeDamageBehaviour : MonoBehaviour
         {
             OnDeath?.Invoke();
         }
+    }
+
+    private void OnDisable()
+    {
+        OnDeath = null;
+        OnTakeDamage = null;
     }
 }

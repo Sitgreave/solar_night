@@ -7,7 +7,7 @@ public abstract class WeaponBehaviour : MonoBehaviour
 {
     [SerializeField] private float _interval = 0.3f; // задержка между атаками
     [SerializeField] private float _animationTime = 0; // подготовка к выстрелу (может быть 0)
-    [SerializeField] private float _damage = 10f; // базовый урон
+    [SerializeField] private int _damage = 10; // базовый урон
     [SerializeField] private float _impulseForce = 5f; // сила импульса
     [SerializeField] private Bullet _bulletPrefab;
     [SerializeField] private float _playerFollowSpeed = 10f;
@@ -15,7 +15,7 @@ public abstract class WeaponBehaviour : MonoBehaviour
     public float AngleOffset; 
     protected Bullet BulletPrefab => _bulletPrefab;
     private bool _isReloading;
-    protected float Damage => _damage;
+    protected int Damage => _damage;
     protected float Impulse => _impulseForce;
     public float DistanceFromPlayer => _distanceFromPlayer;
     public float PlayerFollowSpeed => _playerFollowSpeed;

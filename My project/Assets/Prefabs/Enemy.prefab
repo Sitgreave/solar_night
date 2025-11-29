@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 9076816094601977944}
   - component: {fileID: 7063337993163132880}
   - component: {fileID: 2262282634189927839}
+  - component: {fileID: 5542150229378668278}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -87,7 +88,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.80417824, g: 0, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.7636131, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -125,11 +126,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIController
   Target: {fileID: 0}
-  AttackRange: 1.2
+  MoveSpeed: 2
+  FollowRange: 6
   StopDistance: 0.7
-  AvoidanceRadius: 0.8
-  TargetWeight: 1.6
-  AvoidWeight: 0.35
+  AvoidRadius: 5
+  AvoidStrength: 10
   AllyMask:
     serializedVersion: 2
     m_Bits: 64
@@ -251,3 +252,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIInputProvider
   TargetPoint: {x: 0, y: 0}
+--- !u!114 &5542150229378668278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6370784545050463423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5a9bed6176449bcbca264e429c768f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.Enemy.EnemyEntity
+  _spriteRenderer: {fileID: 5820809809974159613}
+  MovementController: {fileID: 7063337993163132880}
+  Follower: {fileID: 3813453677100607076}
+  TakeDamageBehaviour: {fileID: 2280882934537427632}
+  StatsData:
+    Id: 0
+    Speed: 0
+    AttackDamage: 0
+    Sprite: {fileID: 0}
+    Health: 0
+    ContactDamage: 0
+    AttackDelay: 0
+    AttackRange: 0
+    AttackType: 0

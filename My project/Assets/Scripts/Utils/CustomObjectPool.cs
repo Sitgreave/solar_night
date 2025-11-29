@@ -22,7 +22,7 @@ public class CustomObjectPool<T> where T : Component
     //          PUBLIC API
     // ------------------------------
 
-    public void EnsureCount(int count)
+    private void EnsureCount(int count)
     {
         // Уменьшаем, если активных больше
         while (_active.Count > count)

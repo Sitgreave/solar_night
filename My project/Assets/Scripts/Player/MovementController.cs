@@ -18,6 +18,11 @@ public class MovementController : MonoBehaviour
         _input = GetComponent<IInputProvider>();
     }
 
+    public void Initialize(float moveSpeed)
+    {
+        MoveSpeed = moveSpeed;
+    }
+
     private void FixedUpdate()
     {
         var targetDir = _input.GetMoveDirection();
