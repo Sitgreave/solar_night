@@ -103,8 +103,8 @@ TextureImporter:
       name: dialoguetitle_0
       rect:
         serializedVersion: 2
-        x: 900
-        y: 479
+        x: 9
+        y: 12
         width: 301
         height: 80
       alignment: 0
