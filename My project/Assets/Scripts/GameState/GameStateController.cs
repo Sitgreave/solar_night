@@ -10,6 +10,9 @@ public class GameStateController : MonoBehaviour
     [SerializeField] private string _marketSceneName;
     [SerializeField] private DialogueController _dialogueController;
     [SerializeField] private PlayerSpawner _playerSpawner;
+    [Header("Music")]
+    [SerializeField] private AudioClip _dialogueMusic;
+    [SerializeField] private AudioClip _wavesMusic;
     private PlayerEntity _playerEntity;
 
     private async void Start()
@@ -18,9 +21,14 @@ public class GameStateController : MonoBehaviour
         {
             return;
         }
+
+        // play dialogue music
+        MusicPlayer.Instance.PlayMusic(_dialogueMusic, volume: 0.7f);
         await _dialogueController.ShowSequence(PlayerStats.LastDialogueId);
-        
+
         _playerSpawner.SpawnImmediate();
+        // switch to waves music
+        MusicPlayer.Instance.PlayMusic(_wavesMusic, volume: 0.5f);
         _waveController.StartWave();
         _waveController.WaveEnded += WinRestart;
         _playerEntity = await _playerSpawner.GetPlayerAsync();
@@ -35,7 +43,7 @@ public class GameStateController : MonoBehaviour
 
     private void OnWaveEnded(int waveIndex)
     {
-        LoseRestart();
+       WinRestart(waveIndex);
     }
 
     private void WinRestart(int waveIndex)
@@ -45,7 +53,7 @@ public class GameStateController : MonoBehaviour
 
     private void OnDisable()
     {
-        _waveController.WaveEnded -= OnWaveEnded;
+        _waveController.WaveEnded -= WinRestart;
         _playerEntity.TakeDamageBehaviour.OnDeath -= LoseRestart;
     }
 }
