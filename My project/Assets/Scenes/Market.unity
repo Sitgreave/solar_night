@@ -540,6 +540,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b85c27c6f186a78459159c462fec54d3, type: 3}
+--- !u!114 &145517166 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 456719138564896128, guid: b85c27c6f186a78459159c462fec54d3, type: 3}
+  m_PrefabInstance: {fileID: 145517165}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 638ffc8d8c5f09f479a45892eb4cdd28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &217634290
 GameObject:
   m_ObjectHideFlags: 0
@@ -1677,7 +1688,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -9185595703451404968, guid: 1337462948c5c024c912ff21f4eac70e, type: 3}
+  m_Sprite: {fileID: 7770589616336485326, guid: f431f56a6b944e1459e3e9476e861bc1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2179,6 +2190,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1746103360}
+  - component: {fileID: 1746103361}
   m_Layer: 0
   m_Name: DialogueController
   m_TagString: Untagged
@@ -2201,6 +2213,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1746103361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746103359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9adc24f17c9c48ababc37f307a1d71d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.DialogueObserver
+  _dialogueController: {fileID: 145517166}
 --- !u!1 &1753331178
 GameObject:
   m_ObjectHideFlags: 0
