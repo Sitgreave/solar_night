@@ -43,6 +43,7 @@ public class GameStateController : MonoBehaviour
     
     private void WinRestart(int waveIndex)
     {
+        MusicPlayer.Instance.StopMusic();
         SceneManager.LoadScene(_marketSceneName);
     }
 
