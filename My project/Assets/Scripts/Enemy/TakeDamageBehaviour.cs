@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using Player;
 
 public class TakeDamageBehaviour : MonoBehaviour
 {
@@ -15,6 +16,19 @@ public class TakeDamageBehaviour : MonoBehaviour
     private CancellationTokenSource _invulCts;
     public event Action<float, Vector2> OnTakeDamage;
     public event Action OnDeath;
+
+    [Header("Audio")]
+    [SerializeField] private EBankTypes _damageSoundType = EBankTypes.PlayerTakeDamage;
+
+    public void SetAudioBankPlayer(AudioBankPlayer player)
+    {
+        _audioBankPlayer = player;
+    }
+
+    public void SetDamageSoundType(EBankTypes type)
+    {
+        _damageSoundType = type;
+    }
 
     public void Initialize(int maxHealth)
     {
@@ -30,7 +44,28 @@ public class TakeDamageBehaviour : MonoBehaviour
 
         _health -= damage;
 
-        _audioBankPlayer.Play(EBankTypes.PlayerTakeDamage);
+        // Диагностический лог: кто и какой тип звука пытается проиграть
+        if (_audioBankPlayer == null)
+        {
+            Debug.LogWarning($"[TakeDamageBehaviour] No AudioBankPlayer assigned. Tried to play {_damageSoundType}");
+            _audioBankPlayer = GetComponent<AudioBankPlayer>();
+        }
+        else
+        {
+            Debug.Log($"[TakeDamageBehaviour] Playing damage sound: {_damageSoundType}");
+        }
+
+        if (_damageSoundType != EBankTypes.PlayerTakeDamage)
+        {
+            if (UnityEngine.Random.value <= 0.2f)
+            {
+                _audioBankPlayer?.Play(_damageSoundType);
+            }
+        }
+        else
+        {
+            _audioBankPlayer?.Play(_damageSoundType);
+        }
 
         OnTakeDamage?.Invoke(_health, hitDirection);
 

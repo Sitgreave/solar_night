@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1e58875f2182a33448a9a140944eb09a, type: 3}
-  m_Name: PlayerTakeDamageAudioBank
+  m_Name: PlayerAudioBank
   m_EditorClassIdentifier: Assembly-CSharp::ProceduralSoundBank
   sounds:
   - name: 2
@@ -18,5 +18,15 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: e1b1dd1763882724ab19f9ae57ee431a, type: 3}
     - {fileID: 8300000, guid: f6a8b7ed310caed4dbde1b72a1f6998b, type: 3}
+    minPitch: 0.9
+    maxPitch: 1
+  - name: 3
+    useRandom: 1
+    clips:
+    - {fileID: 8300000, guid: 6fff6ce355d50564c82ab4b7fa1a18ae, type: 3}
+    - {fileID: 8300000, guid: 18d107e7c10194f4196016aac18a6249, type: 3}
+    - {fileID: 8300000, guid: a11360c3e364548409445bfeec183725, type: 3}
+    - {fileID: 8300000, guid: 08594b00eb4e2dc4f8c722b8cc47cadc, type: 3}
+    - {fileID: 8300000, guid: 59fa5b6ebe66e0a4d933109e6d74da19, type: 3}
     minPitch: 0.9
     maxPitch: 1

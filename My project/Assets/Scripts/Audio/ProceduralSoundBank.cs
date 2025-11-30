@@ -53,4 +53,9 @@ public enum EBankTypes
     PistolShot,
     HeartSounds,
     PlayerTakeDamage,
+    PlayerFootstep,
+    JirDeath,
+    JirDash,
+    KidDeath,
+    LooserDeath,
 }

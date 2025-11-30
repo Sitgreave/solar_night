@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e58875f2182a33448a9a140944eb09a, type: 3}
+  m_Name: JirAudioBank
+  m_EditorClassIdentifier: Assembly-CSharp::ProceduralSoundBank
+  sounds:
+  - name: 4
+    useRandom: 1
+    clips:
+    - {fileID: 8300000, guid: 2045cf3dd5dde4d469af17bf8620cded, type: 3}
+    - {fileID: 8300000, guid: 66b6a0ef31a555c49bcf8277c07aa54b, type: 3}
+    minPitch: 0.9
+    maxPitch: 1
+  - name: 5
+    useRandom: 1
+    clips:
+    - {fileID: 8300000, guid: e3010264fdc3f784898615eddc04198f, type: 3}
+    - {fileID: 8300000, guid: 75aac8e59a51b77489ac91bb115992c1, type: 3}
+    minPitch: 0.9
+    maxPitch: 1
