@@ -22,12 +22,8 @@ public class GameStateController : MonoBehaviour
             return;
         }
 
-<<<<<<< HEAD
         // play dialogue music
         MusicPlayer.Instance.PlayMusic(_dialogueMusic, volume: 0.7f);
-
-=======
->>>>>>> be150b50829eb2bc5952a1100917a92cddebf32b
         await _dialogueController.ShowSequence(PlayerStats.LastDialogueId);
 
         _playerSpawner.SpawnImmediate();
