@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Drop
   _pickupClip: {fileID: 8300000, guid: c97c13e5b97582d4db1aa5c77f4c4027, type: 3}
-  _pickupVolume: 0.703
+  _pickupVolume: 1
 --- !u!61 &-5927629125849736512
 BoxCollider2D:
   m_ObjectHideFlags: 0
