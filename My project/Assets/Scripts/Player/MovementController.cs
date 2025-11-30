@@ -14,21 +14,22 @@ public class MovementController : MonoBehaviour
     [SerializeField] private TakeDamageBehaviour _takeDamageBehaviour;
 
     // Footstep audio
-    [Header("Audio")]
-    [SerializeField] private AudioBankPlayer _audioBankPlayer;
+    [Header("Audio")] [SerializeField] private AudioBankPlayer _audioBankPlayer;
     [SerializeField] private ProceduralSoundBank _playerAudioBank;
-    [Tooltip("Min interval between footsteps at max speed (seconds)")]
-    [SerializeField] private float _minStepInterval = 0.18f;
-    [Tooltip("Max interval between footsteps at min speed (seconds)")]
-    [SerializeField] private float _maxStepInterval = 0.6f;
+    [Tooltip("Min interval between footsteps at max speed (seconds)")] [SerializeField]
+    private float _minStepInterval = 0.18f;
+    [Tooltip("Max interval between footsteps at min speed (seconds)")] [SerializeField]
+    private float _maxStepInterval = 0.6f;
     private float _stepTimer = 0f;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         _input = GetComponent<IInputProvider>();
+
         if (_audioBankPlayer == null)
             _audioBankPlayer = GetComponent<AudioBankPlayer>();
+
         // If a bank is assigned in inspector, set it to the player audio bank player
         if (_audioBankPlayer != null && _playerAudioBank != null)
         {
@@ -43,69 +44,24 @@ public class MovementController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        var targetDir = _input.GetMoveDirection();
-        if (targetDir == Vector2.negativeInfinity) return;
+        Vector2 dir = _input.GetMoveDirection();
+        if (dir == Vector2.negativeInfinity) return;
 
-        var targetVelocity = targetDir * MoveSpeed;
-
-        // --- Плавное ускорение и торможение ---
-        if (targetDir.sqrMagnitude > 0.01f)
+        if (dir.sqrMagnitude > 0.01f)
         {
-            CurrentVelocity = Vector2.MoveTowards(
-                    CurrentVelocity,
-                    targetVelocity,
-                    Acceleration * Time.fixedDeltaTime
-            );
+            // резкий старт
+            CurrentVelocity = dir.normalized * MoveSpeed;
         }
         else
         {
-            CurrentVelocity = Vector2.MoveTowards(
-                    CurrentVelocity,
-                    Vector2.zero,
-                    Deceleration * Time.fixedDeltaTime
-            );
+            // мгновенная остановка (нет заноса)
+            CurrentVelocity = Vector2.zero;
         }
 
-        // движение
-        if (CurrentVelocity.sqrMagnitude > 0.0001f)
-        {
-            _rb.MovePosition(_rb.position + CurrentVelocity * Time.fixedDeltaTime);
-            Angle = GetAnimAngle(CurrentVelocity);
-        }
-        else
-        {
-            Angle = 0;
-        }
+        _rb.MovePosition(_rb.position + CurrentVelocity * Time.fixedDeltaTime);
 
-        // --- SpeedPercent: 0..1 ---
         SpeedPercent = CurrentVelocity.magnitude / MoveSpeed;
-
-        // Footstep handling: play PlayerFootstep while moving
-        if (CurrentVelocity.sqrMagnitude > 0.0001f)
-        {
-            _stepTimer -= Time.fixedDeltaTime;
-            if (_stepTimer <= 0f)
-            {
-                // compute next interval based on speed
-                float interval = Mathf.Lerp(_maxStepInterval, _minStepInterval, Mathf.Clamp01(SpeedPercent));
-                _stepTimer = interval;
-
-                // play footstep sound if audio player assigned
-                try
-                {
-                    _audioBankPlayer?.Play(EBankTypes.PlayerFootstep);
-                }
-                catch (System.Exception ex)
-                {
-                    Debug.LogWarning($"[MovementController] Error playing footstep: {ex.Message}");
-                }
-            }
-        }
-        else
-        {
-            // reset timer when stopped so steps play immediately when starting again
-            _stepTimer = 0f;
-        }
+        Angle = CurrentVelocity.sqrMagnitude > 0.01f ? GetAnimAngle(CurrentVelocity) : 0;
     }
 
     private static float GetAnimAngle(Vector2 vel)
