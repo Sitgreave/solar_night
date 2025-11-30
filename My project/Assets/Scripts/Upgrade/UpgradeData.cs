@@ -10,10 +10,13 @@ namespace DefaultNamespace.Upgrade
     {
         public static UpgradeData Instance { get; private set; }
 
-        private void OnEnable()
+        public static void Load()
         {
-            Instance = this;
+            if (Instance != null) return;
+
+            Instance = Resources.Load<UpgradeData>("UpgradeData");
         }
+
 
         public List<UpgradeItem> Upgrades = new List<UpgradeItem>();
 

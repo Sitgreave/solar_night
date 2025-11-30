@@ -1,4 +1,5 @@
 using System;
+using DefaultNamespace.Upgrade;
 using Player;
 using Player.WeaponCreation;
 using UnityEngine;
@@ -17,6 +18,7 @@ public class GameStateController : MonoBehaviour
 
     private async void Start()
     {
+        UpgradeData.Load();
         if (PlayerStats.LastDialogueId > _dialogueController.SequenceCount())
         {
             return;
