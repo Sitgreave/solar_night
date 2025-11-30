@@ -5,10 +5,9 @@ using UnityEngine;
 
 public class TakeDamageBehaviour : MonoBehaviour
 {
-    
-    [SerializeField] AudioBankPlayer _audioBankPlayer;
+    [SerializeField] private AudioBankPlayer _audioBankPlayer;
     public int HP => _health;
-    [Header("Health")] private int _maxHealth;
+    [Header("Health")] [SerializeField] private int _maxHealth;
     private int _health;
     [Header("Invulnerability")] [SerializeField]
     private float _invulnerabilityTime = 0.2f;
@@ -27,15 +26,14 @@ public class TakeDamageBehaviour : MonoBehaviour
     public void GetDamage(int damage, Vector2 hitDirection)
     {
         if (_health <= 0f) return;
-        // если неуязвим — урон не проходит, НЕ трогаем таймер
-        if (_isInvulnerable) return;
+        if (_isInvulnerable) return; // не трогаем таймер, если уже в инвуле
 
         _health -= damage;
+
         _audioBankPlayer.Play(EBankTypes.PlayerTakeDamage);
-        // урон проходит
+
         OnTakeDamage?.Invoke(_health, hitDirection);
 
-        // включаем неуязвимость
         StartInvulnerability().Forget();
 
         if (_health <= 0f)
@@ -49,34 +47,41 @@ public class TakeDamageBehaviour : MonoBehaviour
         if (_invulnerabilityTime <= 0f)
             return;
 
-        _isInvulnerable = true;
-
-        // стопим старый токен
+        // СНАЧАЛА отменяем старый токен
         _invulCts?.Cancel();
-
         _invulCts = new CancellationTokenSource();
         var token = _invulCts.Token;
 
+        // Только теперь включаем неуязвимость — безопасно
+        _isInvulnerable = true;
+
         try
         {
-            await UniTask.Delay(TimeSpan.FromSeconds(_invulnerabilityTime), cancellationToken: token);
+            await UniTask.Delay(
+                    TimeSpan.FromSeconds(_invulnerabilityTime),
+                    cancellationToken: token
+            );
         }
         catch
         {
-            // ignored
+            // отменён — игнорируем
         }
 
-        // снимаем неуязвимость, если это всё ещё актуальный токен
+        // Токен был отменён новым вызовом — значит он устарел
         if (!token.IsCancellationRequested)
+        {
             _isInvulnerable = false;
+        }
     }
 
     private void OnDisable()
     {
         _invulCts?.Cancel();
         _invulCts = null;
+
+        _isInvulnerable = false;
+
         OnTakeDamage = null;
         OnDeath = null;
-        _isInvulnerable = false;
     }
 }

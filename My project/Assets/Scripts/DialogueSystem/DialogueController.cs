@@ -42,6 +42,7 @@ public class DialogueController : MonoBehaviour
     // PUBLIC API
     // ======================================================================
 
+    public int SequenceCount => _currentSequence.Steps.Count;
     public UniTask ShowSequence(int id)
     {
         gameObject.SetActive(true);

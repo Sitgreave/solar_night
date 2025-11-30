@@ -1,4 +1,5 @@
 using System;
+using Player;
 using Player.WeaponCreation;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,16 +10,34 @@ public class GameStateController : MonoBehaviour
     [SerializeField] private string _marketSceneName;
     [SerializeField] private DialogueController _dialogueController;
     [SerializeField] private PlayerSpawner _playerSpawner;
-
+    private PlayerEntity _playerEntity;
     private async void Start()
     {
         await _dialogueController.ShowSequence(PlayerStats.LastDialogueId);
+
+        if (PlayerStats.LastDialogueId > _dialogueController.SequenceCount)
+        {
+            return;
+        }
         _playerSpawner.SpawnImmediate();
         _waveController.StartWave();
-        _waveController.WaveEnded += OnWaveEnded;
+        _waveController.WaveEnded += WinRestart;
+        _playerEntity = await _playerSpawner.GetPlayerAsync();
+        _playerEntity.TakeDamageBehaviour.OnDeath += LoseRestart;
+    }
+
+    private static void LoseRestart()
+    {
+        PlayerStats.LastDialogueId--;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     private void OnWaveEnded(int waveIndex)
+    {
+        LoseRestart();
+    }
+
+    private void WinRestart(int waveIndex)
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
@@ -26,5 +45,6 @@ public class GameStateController : MonoBehaviour
     private void OnDisable()
     {
         _waveController.WaveEnded -= OnWaveEnded;
+        _playerEntity.TakeDamageBehaviour.OnDeath -= LoseRestart;
     }
 }
