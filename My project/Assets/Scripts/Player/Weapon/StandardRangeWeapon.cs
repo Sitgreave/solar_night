@@ -44,7 +44,7 @@ public class StandardRangeWeapon : WeaponBehaviour
     {
         PlayRecoil();
         AudioPlayer.Play(EBankTypes.PistolShot);
-
+        
         var bulletCount = Mathf.Max(1, PlayerStats.BulletsAmount);
         var through = Mathf.Max(0, PlayerStats.BulletThrought);
 
@@ -83,8 +83,8 @@ public class StandardRangeWeapon : WeaponBehaviour
             transform.localPosition = _originalLocalPos;
             _baseLocalPos = _originalLocalPos;
 
-            float dir = _orientation == ESide.Left ? 1f : -1f;
-            Vector3 recoilLocal = new Vector3(dir * _recoilDistance, 0f, 0f);
+            var dir = _orientation == ESide.Left ? 1f : -1f;
+            var recoilLocal = new Vector3(dir * _recoilDistance, 0f, 0f);
 
             _posTween = transform
                     .DOLocalMove(_baseLocalPos + recoilLocal, _recoilDuration * 0.5f)

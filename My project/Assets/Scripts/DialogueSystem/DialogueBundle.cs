@@ -9,7 +9,7 @@ public class DialogueBundle : ScriptableObject
 
     public DialogueSequence GetDialogueSequence(int index)
     {
-        return _dialogueList.Count <= index ? _dialogueList[index] : null;
+        return _dialogueList.Count >= index ? _dialogueList[index] : null;
     }
 
     public DialogueSequence GetDialogue(string id)

@@ -35,6 +35,7 @@ public class DialogueController : MonoBehaviour
     private void Awake()
     {
         _button.Clicked += Next;
+        _currentSequence = new DialogueSequence();
     }
 
     // ======================================================================
@@ -94,7 +95,7 @@ public class DialogueController : MonoBehaviour
 
     private async UniTask RunCurrent()
     {
-        while (_currentIndex < _currentSequence.Steps.Count)
+        while (_currentIndex < _currentSequence?.Steps?.Count)
         {
             var step = _currentSequence.Steps[_currentIndex];
 

@@ -49,7 +49,7 @@ public abstract class WeaponBehaviour : MonoBehaviour
 
         if (_animationTime > 0)
             await UniTask.Delay(TimeSpan.FromSeconds(_animationTime));
-
+        if(gameObject == null) return;
         Attack();
 
         // КД атаки

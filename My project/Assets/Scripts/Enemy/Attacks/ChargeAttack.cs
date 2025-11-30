@@ -28,6 +28,7 @@ public class ChargeAttack : IAttackModule
         // толчок
         _rb.linearVelocity = dir * stats.ChargeSpeed;
         await UniTask.Delay((int)(stats.ChargeTime * 1000));
+        if(_rb == null) return;
         _rb.linearVelocity = Vector2.zero;
 
         // длительность рывка

@@ -21,19 +21,18 @@ public class TakeDamageBehaviour : MonoBehaviour
     {
         _maxHealth = maxHealth;
         _health = maxHealth;
+        _isInvulnerable = false;
     }
 
     public void GetDamage(int damage, Vector2 hitDirection)
     {
         if (_health <= 0f) return;
-        _health -= damage;
-        _audioBankPlayer.Play(EBankTypes.PlayerTakeDamage);
-
         // если неуязвим — урон не проходит, НЕ трогаем таймер
         if (_isInvulnerable) return;
 
-        // урон проходит
         _health -= damage;
+        _audioBankPlayer.Play(EBankTypes.PlayerTakeDamage);
+        // урон проходит
         OnTakeDamage?.Invoke(_health, hitDirection);
 
         // включаем неуязвимость
@@ -64,6 +63,7 @@ public class TakeDamageBehaviour : MonoBehaviour
         }
         catch
         {
+            // ignored
         }
 
         // снимаем неуязвимость, если это всё ещё актуальный токен
@@ -75,7 +75,6 @@ public class TakeDamageBehaviour : MonoBehaviour
     {
         _invulCts?.Cancel();
         _invulCts = null;
-
         OnTakeDamage = null;
         OnDeath = null;
         _isInvulnerable = false;
