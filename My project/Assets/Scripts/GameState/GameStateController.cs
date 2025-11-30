@@ -18,8 +18,9 @@ public class GameStateController : MonoBehaviour
         {
             return;
         }
+
         await _dialogueController.ShowSequence(PlayerStats.LastDialogueId);
-        
+
         _playerSpawner.SpawnImmediate();
         _waveController.StartWave();
         _waveController.WaveEnded += WinRestart;
@@ -35,7 +36,7 @@ public class GameStateController : MonoBehaviour
 
     private void OnWaveEnded(int waveIndex)
     {
-        LoseRestart();
+       WinRestart(waveIndex);
     }
 
     private void WinRestart(int waveIndex)
