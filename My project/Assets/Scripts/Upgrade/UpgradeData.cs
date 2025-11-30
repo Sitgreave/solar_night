@@ -15,6 +15,21 @@ namespace DefaultNamespace.Upgrade
             Instance = this;
         }
 
+        public int GetNextCost(EUpgradeType type)
+        {
+            var item = Upgrades.FirstOrDefault(x => x.UpgradeType == type);
+            if (item == null) return -1;
+
+            int currentLevel = CurrentLevel(type);
+            int nextLevel = currentLevel + 1;
+
+            // если в SO нет уровня выше — конец
+            if (nextLevel >= item.Upgrades.Count)
+                return -1;
+
+            return item.Upgrades[nextLevel].Cost;
+        }
+
         public List<UpgradeItem> Upgrades = new List<UpgradeItem>();
 
         // =========================================================
@@ -25,7 +40,7 @@ namespace DefaultNamespace.Upgrade
             var item = Upgrades.FirstOrDefault(x => x.UpgradeType == type);
             if (item == null) return 0;
 
-            var level = PlayerStats.Upgrades.GetValueOrDefault(type, 0);
+            int level = CurrentLevel(type);
             level = Mathf.Clamp(level, 0, item.Upgrades.Count - 1);
 
             return item.Upgrades[level].Amount;
@@ -67,29 +82,26 @@ namespace DefaultNamespace.Upgrade
         // =========================================================
         public bool BuyUpgrade(EUpgradeType type)
         {
-            // Random — отдельная логика
-            if (type == EUpgradeType.Random)
-                return BuyRandomUpgrade();
-
             var item = Upgrades.FirstOrDefault(x => x.UpgradeType == type);
+            if (item == null) return false;
 
-            if (item == null)
+            int currentLevel = CurrentLevel(type);
+            int nextLevel = currentLevel + 1;
+
+            // нет следующих уровней
+            if (nextLevel >= item.Upgrades.Count)
                 return false;
 
-            var level = CurrentLevel(type);
-
-            if (level >= item.Upgrades.Count)
-                return false;
-
-            var cost = GetCost(type);
+            int cost = item.Upgrades[nextLevel].Cost;
 
             if (PlayerStats.Money < cost)
                 return false;
 
             PlayerStats.Money -= cost;
 
-            // повышаем уровень
-            PlayerStats.Upgrades[type] = level + 1;
+            // поднимаем уровень
+            PlayerStats.Upgrades[type] = nextLevel;
+
             return true;
         }
 

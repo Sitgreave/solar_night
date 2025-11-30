@@ -11,5 +11,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Day_0.unity
     guid: 39ced4df0cee1aa469fe31eed3dd0f8f
+  - enabled: 1
+    path: Assets/Scenes/Market.unity
+    guid: 21a157fbcb2925c48b06f5c0f44d63fd
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
