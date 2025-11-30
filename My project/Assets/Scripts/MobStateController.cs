@@ -1,4 +1,6 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 
@@ -7,8 +9,8 @@ namespace DefaultNamespace
     public class MobStateController : MonoBehaviour
     {
         [Header("Damage")] [SerializeField] private float _damageImpactTime = 0.2f;
-        [SerializeField] private float _knockbackForce = 0.3f; // базовая сила
-        [SerializeField] private float _damageKnockbackFactor = 0.015f; // вклад урона
+        [SerializeField] private float _knockbackForce = 0.3f;
+        [SerializeField] private float _damageKnockbackFactor = 0.015f;
         [SerializeField] private float _knockbackDuration = 0.08f;
         [Header("Death")] [SerializeField] private float _timeToRemoveBody = 5f;
         [Header("Refs")] [SerializeField] private TakeDamageBehaviour _takeDamageBehaviour;
@@ -16,12 +18,15 @@ namespace DefaultNamespace
         [SerializeField] private SpriteRenderer _bodySprite;
         private Color _defaultColor;
         private float _defaultScale;
+        private CancellationTokenSource _destroyCts;
 
         private void Awake()
         {
             _defaultColor = _bodySprite.color;
             _defaultScale = _bodySprite.transform.localScale.x;
             transform.localScale = Vector3.one * _defaultScale;
+
+            _destroyCts = new CancellationTokenSource();
         }
 
         private void OnEnable()
@@ -34,9 +39,16 @@ namespace DefaultNamespace
         {
             _takeDamageBehaviour.OnDeath -= TransitionToDeath;
             _takeDamageBehaviour.OnTakeDamage -= DamageImpact;
+            _destroyCts?.Cancel();
         }
 
-        // ----------- DAMAGE IMPACT + KNOCKBACK -----------
+        private void OnDestroy()
+        {
+            _destroyCts?.Cancel();
+            _destroyCts?.Dispose();
+        }
+
+        // DAMAGE --------------------------------------------------------------
         private void DamageImpact(float damage, Vector2 hitDirection)
         {
             HitVisual();
@@ -57,10 +69,10 @@ namespace DefaultNamespace
                     );
 
             var hitColor = new Color(1f, 0.6f, 0.6f);
+
             _bodySprite.DOColor(hitColor, _damageImpactTime / 2f)
                     .OnComplete(() => _bodySprite.DOColor(_defaultColor, _damageImpactTime / 2f));
         }
-
 
         private void DoKnockback(Vector2 hitDir, float damage)
         {
@@ -69,40 +81,53 @@ namespace DefaultNamespace
 
             hitDir.Normalize();
 
-            // Итоговая сила = базовая + часть от урона
-            var force = _knockbackForce + damage * _damageKnockbackFactor;
-
-            // Можно ограничить максимум (чтобы криты не выкидывали за экран)
-            force = Mathf.Min(force, _knockbackForce * 4f);
-
-            var start = transform.position;
-            var target = start + (Vector3)(hitDir * force);
+            var force = Mathf.Min(
+                    _knockbackForce + damage * _damageKnockbackFactor,
+                    _knockbackForce * 4f
+            );
 
             DOTween.Kill($"{gameObject.GetHashCode()}_knock");
+
+            var target = (Vector2)transform.position + hitDir * force;
             var rb = _body.attachedRigidbody;
 
-            rb.MovePosition(target);
+            if (rb != null)
+                rb.MovePosition(target);
         }
 
-        // ----------- DEATH -----------
+        // DEATH ---------------------------------------------------------------
         private void TransitionToDeath()
         {
             _body.enabled = false;
-            _ = AwaitAndRemoveBody();
+            _ = AwaitAndRemoveBody(_destroyCts.Token);
         }
 
-        private async UniTask AwaitAndRemoveBody()
+        private async UniTask AwaitAndRemoveBody(CancellationToken token)
         {
-            var dur = _timeToRemoveBody * 0.9f;
-            // красивое исчезновение
-            var seq = DOTween.Sequence();
+            try
+            {
+                var dur = _timeToRemoveBody * 0.9f;
 
-            seq.Join(_bodySprite.DOFade(0, dur))
-                    .SetEase(Ease.OutQuad);
+                // создаём анимацию
+                var seq = DOTween.Sequence();
 
-            await seq.AsyncWaitForCompletion();
+                seq.Join(_bodySprite.DOFade(0, dur))
+                        .SetEase(Ease.OutQuad);
 
-            gameObject.SetActive(false);
+                // ждём завершения секвенции (без AttachExternalCancellation)
+                await seq.AsyncWaitForCompletion();
+
+                // если отменили — выходим
+                if (token.IsCancellationRequested)
+                    return;
+
+                if (this != null && gameObject != null)
+                    gameObject.SetActive(false);
+            }
+            catch
+            {
+                // любые ошибки игнорим при уничтожении объекта
+            }
         }
     }
 }

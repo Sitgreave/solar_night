@@ -1664,7 +1664,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStateController
   _waveController: {fileID: 443630537}
-  _marketSceneName: 
+  _marketSceneName: Market
   _dialogueController: {fileID: 289425455}
   _playerSpawner: {fileID: 306603271}
   _dialogueMusic: {fileID: 8300000, guid: 6e4924ef945873840a9885062720a885, type: 3}

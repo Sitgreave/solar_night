@@ -7,6 +7,7 @@ public class DialogueBundle : ScriptableObject
 {
     [SerializeField] private List<DialogueSequence> _dialogueList;
 
+    public int DialogueCount => _dialogueList.Count;
     public DialogueSequence GetDialogueSequence(int index)
     {
         return _dialogueList.Count >= index ? _dialogueList[index] : null;

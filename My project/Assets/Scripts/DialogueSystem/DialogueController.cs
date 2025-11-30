@@ -43,8 +43,7 @@ public class DialogueController : MonoBehaviour
     // ======================================================================
     public int SequenceCount()
     {
-        var stepsExist = _currentSequence.Steps is { Count: > 0 };
-        return stepsExist ? _currentSequence.Steps.Count : 0;
+        return _dialogueBundle.DialogueCount;
     }
 
     public UniTask ShowSequence(int id)
