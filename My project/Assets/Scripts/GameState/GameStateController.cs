@@ -23,12 +23,11 @@ public class GameStateController : MonoBehaviour
         }
 
         // play dialogue music
-        MusicPlayer.Instance.PlayMusic(_dialogueMusic, volume: 0.7f);
+        MusicPlayer.Instance.PlayMusic(_dialogueMusic, volume: 0.6f);
         await _dialogueController.ShowSequence(PlayerStats.LastDialogueId);
 
         _playerSpawner.SpawnImmediate();
-        // switch to waves music
-        MusicPlayer.Instance.PlayMusic(_wavesMusic, volume: 0.5f);
+        MusicPlayer.Instance.PlayMusic(_wavesMusic, volume: 0.4f);
         _waveController.StartWave();
         _waveController.WaveEnded += WinRestart;
         _playerEntity = await _playerSpawner.GetPlayerAsync();
