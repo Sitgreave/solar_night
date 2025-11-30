@@ -1,34 +1,39 @@
 using System;
+using System.Threading;
 using Cysharp.Threading.Tasks;
+using DefaultNamespace.Upgrade;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 public abstract class WeaponBehaviour : MonoBehaviour
 {
-    [SerializeField] private float _interval = 0.3f; // задержка между атаками
-    [SerializeField] private float _animationTime = 0; // подготовка к выстрелу (может быть 0)
-    [SerializeField] private int _damage = 10; // базовый урон
-    [SerializeField] private float _impulseForce = 5f; // сила импульса
+    [SerializeField] private float _interval = 0.3f;
+    [SerializeField] private float _animationTime = 0;
+    [SerializeField] private int _damage = 10;
+    [SerializeField] private float _impulseForce = 5f;
     [SerializeField] private Bullet _bulletPrefab;
     [SerializeField] private float _playerFollowSpeed = 10f;
     [SerializeField] private float _distanceFromPlayer = 1.2f;
-    [FormerlySerializedAs("_controlledByPlayer")] [SerializeField] protected bool ControlledByPlayer;
+    [FormerlySerializedAs("_controlledByPlayer")] [SerializeField]
+    protected bool ControlledByPlayer;
     public float AngleOffset;
     protected Bullet BulletPrefab => _bulletPrefab;
-    private bool _isReloading;
     protected int Damage => _damage;
     protected float Impulse => _impulseForce;
     public float DistanceFromPlayer => _distanceFromPlayer;
     public float PlayerFollowSpeed => _playerFollowSpeed;
     protected abstract void Attack();
+    private bool _isReloading;
+    private CancellationTokenSource _cts;
 
     private void Awake()
     {
+        _cts = new CancellationTokenSource();
+
         if (!ControlledByPlayer) return;
 
-        var damageMultiplied = _damage * PlayerStats.DamageMultiplier;
-        _damage = (int)damageMultiplied;
-        _interval /= PlayerStats.AttackSpeedMultiplier;
+        _damage = (int)(_damage * UpgradeData.Instance.GetValue(EUpgradeType.Damage));
+        _interval /= UpgradeData.Instance.GetValue(EUpgradeType.Attackspeed);
     }
 
     private void Update()
@@ -45,16 +50,34 @@ public abstract class WeaponBehaviour : MonoBehaviour
     {
         if (_isReloading) return;
 
-        _isReloading = true;
 
-        if (_animationTime > 0)
-            await UniTask.Delay(TimeSpan.FromSeconds(_animationTime));
-        if(gameObject == null) return;
-        Attack();
+        try
+        {
+            _cts = new CancellationTokenSource();
+            if (_animationTime > 0)
+                await UniTask.Delay(TimeSpan.FromSeconds(_animationTime), cancellationToken: _cts.Token);
 
-        // КД атаки
-        await UniTask.Delay(TimeSpan.FromSeconds(_interval));
+            if (this == null || _cts == null) return;
 
-        _isReloading = false;
+            Attack();
+            _isReloading = true;
+            await UniTask.Delay(TimeSpan.FromSeconds(_interval), cancellationToken: _cts.Token);
+
+            if (this == null || _cts == null) return;
+        }
+        catch (OperationCanceledException)
+        {
+            _isReloading = false;
+        }
+        finally
+        {
+            _isReloading = false;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
     }
 }

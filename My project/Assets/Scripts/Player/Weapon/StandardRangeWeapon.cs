@@ -1,3 +1,4 @@
+using DefaultNamespace.Upgrade;
 using UnityEngine;
 using DG.Tweening;
 
@@ -51,7 +52,7 @@ public class StandardRangeWeapon : WeaponBehaviour
 
         if (ControlledByPlayer)
         {
-            bulletCount = Mathf.Max(1, PlayerStats.BulletsAmount);
+            bulletCount = Mathf.Max(1, (int)UpgradeData.Instance.GetValue(EUpgradeType.Bullets));
             through = Mathf.Max(0, PlayerStats.BulletThrought);
         }
 

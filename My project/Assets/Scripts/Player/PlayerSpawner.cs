@@ -1,4 +1,5 @@
 ﻿using Cysharp.Threading.Tasks;
+using DefaultNamespace.Upgrade;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -15,8 +16,8 @@ namespace Player.WeaponCreation
             _currentPlayer = Instantiate(_playerPrefab);
             _currentPlayer.WeaponPositionController.Init(_currentPlayer.playerMovement.transform);
             _currentPlayer.WeaponPositionController.AddWeapon(PlayerStats.WeaponIds);
-            _currentPlayer.playerMovement.Initialize(PlayerStats.MoveSpeed);
-            _currentPlayer.TakeDamageBehaviour.Initialize(PlayerStats.MaxHealth);
+            _currentPlayer.playerMovement.Initialize(UpgradeData.Instance.GetValue(EUpgradeType.Movespeed));
+            _currentPlayer.TakeDamageBehaviour.Initialize((int)UpgradeData.Instance.GetValue(EUpgradeType.HP));
             _camera.Follow = _currentPlayer.transform;
             _currentPlayer.Initialize();
         }

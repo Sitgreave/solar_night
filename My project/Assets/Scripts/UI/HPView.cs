@@ -1,3 +1,4 @@
+using DefaultNamespace.Upgrade;
 using Player;
 using Player.WeaponCreation;
 using TMPro;
@@ -28,14 +29,14 @@ public class HPView : MonoBehaviour
 
     private void UpdateHp(float hp, Vector2 _ = default)
     {
-        float percentage = hp / PlayerStats.MaxHealth;
+        float percentage = hp / UpgradeData.Instance.GetValue(EUpgradeType.HP);
 
         _bar.fillAmount = percentage;
         _playerHealth.text = Mathf.RoundToInt(percentage * 100f) + "%";
 
         // Плавная смена цвета
-        _barOutline.color = Color.Lerp(LowColor, FullBarColor, percentage);
-        _bar.color = Color.Lerp(LowColor, FullOutlineColor, percentage);
+        //_barOutline.color = Color.Lerp(LowColor, FullBarColor, percentage);
+        //_bar.color = Color.Lerp(LowColor, FullOutlineColor, percentage);
     }
 
     private void OnDestroy()
