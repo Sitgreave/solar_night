@@ -16,14 +16,14 @@ MonoBehaviour:
   - Id: intro
     Steps:
     - Name: "\u0424\u0412\u0424\u042B\u0412"
-      Sprite: {fileID: 0}
+      Sprite: {fileID: 3987489106290626903, guid: d33b65513b83e2c4489e2c1c6ecc461d, type: 3}
       Side: 0
-      Phrase: 
+      Phrase: d
     - Name: "\u0424\u0412\u0424\u042B\u0412"
-      Sprite: {fileID: 0}
+      Sprite: {fileID: 132496941608919764, guid: 06824a5567251804782861600d7fda5b, type: 3}
       Side: 0
-      Phrase: 
+      Phrase: d
     - Name: "\u0424\u0412\u0424\u042B\u0412"
-      Sprite: {fileID: 0}
+      Sprite: {fileID: -7251195467337797387, guid: a183141c8ad963a45b638614b3c8f802, type: 3}
       Side: 0
-      Phrase: 
+      Phrase: a

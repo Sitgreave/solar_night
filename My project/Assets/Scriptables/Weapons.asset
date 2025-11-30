@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Weapons
   m_EditorClassIdentifier: Assembly-CSharp::Player.WeaponCreation.WeaponPrefabsBundle
   AllWeapons:
-  - Id: Pistol
+  - Id: 2
     Prefab: {fileID: 6804204507902974454, guid: c86e4eae0c410e0458d113a65eb1d9c4, type: 3}
-  - Id: BigPistol
+  - Id: 1
     Prefab: {fileID: 6882750960578808346, guid: ccfd91119f70be440b8eebb25647d0a6, type: 3}

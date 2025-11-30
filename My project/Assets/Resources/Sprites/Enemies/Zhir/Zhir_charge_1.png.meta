@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 4dfcb8dfc71c2a541a702a33ebcd99c4
+guid: b75e530a91acb6d409726dc2844b1cec
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8650822993390290776
-    second: f0fca983cba8d553b7db3feff5fdb728_0
+      213: 7206629025524929420
+    second: Zhir_charge_1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: f0fca983cba8d553b7db3feff5fdb728_0
+      name: Zhir_charge_1_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1200
-        height: 600
+        x: 7
+        y: 5
+        width: 149
+        height: 216
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8a8b030525a12f780800000000000000
-      internalID: -8650822993390290776
+      spriteID: c83de669ae6130460800000000000000
+      internalID: 7206629025524929420
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      f0fca983cba8d553b7db3feff5fdb728_0: -8650822993390290776
+      Zhir_charge_1_0: 7206629025524929420
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

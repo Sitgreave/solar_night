@@ -3,6 +3,7 @@ using DG.Tweening;
 
 public class StandardRangeWeapon : WeaponBehaviour
 {
+    [SerializeField] AudioBankPlayer AudioPlayer;
     [Header("Recoil Settings")] [SerializeField]
     private bool _enablePositionRecoil = true;
     [SerializeField] private float _recoilDistance = 0.05f;
@@ -17,6 +18,7 @@ public class StandardRangeWeapon : WeaponBehaviour
     [SerializeField] private Transform _outputPoint;
     private CustomObjectPool<Bullet> _pool;
     private Tween _posTween;
+    private Vector3 _originalLocalPos;
     private Tween _scaleTween;
     private Vector3 _baseLocalPos;
     private Vector3 _baseLocalScale;
@@ -31,43 +33,58 @@ public class StandardRangeWeapon : WeaponBehaviour
                 GlobalTrash.Instance.Transform,
                 _precreateBulletCount
         );
+        _originalLocalPos = transform.localPosition;
+        _baseLocalPos = _originalLocalPos;
 
         foreach (var b in _pool.Active)
-            b.Init(_pool);
+            b.Init(_pool, ControlledByPlayer);
     }
 
     protected override void Attack()
     {
         PlayRecoil();
+        AudioPlayer.Play(EBankTypes.PistolShot);
+        
+        var bulletCount = Mathf.Max(1, PlayerStats.BulletsAmount);
+        var through = Mathf.Max(0, PlayerStats.BulletThrought);
 
-        var bullet = _pool.Rent();
+        // направление "вперёд"
+        Vector2 baseDir = _orientation == ESide.Left
+                ? _outputPoint.right
+                : -_outputPoint.right;
 
-        bullet.transform.position = transform.position;
-        bullet.transform.rotation = transform.rotation;
+        // угол разброса
+        var spreadAngle = 7f;
+        var totalSpread = spreadAngle * (bulletCount - 1);
+        var startAngle = -totalSpread * 0.5f;
 
-        bullet.Init(_pool);
+        for (var i = 0; i < bulletCount; i++)
+        {
+            var bullet = _pool.Rent();
+            bullet.Init(_pool, ControlledByPlayer);
 
-        var side = _orientation == ESide.Left ? _outputPoint.right : -_outputPoint.right;
-        bullet.Fire(side, _outputPoint.position, Impulse, _lifeTime, Damage);
+            bullet.transform.position = _outputPoint.position;
+            bullet.transform.rotation = transform.rotation;
+
+            var angle = startAngle + i * spreadAngle;
+            Vector2 dir = Quaternion.Euler(0, 0, angle) * baseDir;
+
+            bullet.Fire(dir, _outputPoint.position, Impulse, _lifeTime, Damage, through);
+        }
     }
 
     private void PlayRecoil()
     {
-        // POSITION RECOIL
         if (_enablePositionRecoil)
         {
             _posTween?.Kill();
 
-            // Актуальная "базовая" локальная позиция прямо перед выстрелом
-            _baseLocalPos = transform.localPosition;
+            // Всегда возвращаемся к ИСХОДНОЙ позиции
+            transform.localPosition = _originalLocalPos;
+            _baseLocalPos = _originalLocalPos;
 
-            // Отдача по локальной оси X:
-            // Right = ствол смотрит вправо → отдача в -X
-            // Left  = ствол смотрит влево → отдача в +X
-            float dir = _orientation == ESide.Left ? 1f : -1f;
-            Vector3 recoilLocal = new Vector3(dir * _recoilDistance, 0f, 0f);
-
-            transform.localPosition = _baseLocalPos;
+            var dir = _orientation == ESide.Left ? 1f : -1f;
+            var recoilLocal = new Vector3(dir * _recoilDistance, 0f, 0f);
 
             _posTween = transform
                     .DOLocalMove(_baseLocalPos + recoilLocal, _recoilDuration * 0.5f)
@@ -80,8 +97,8 @@ public class StandardRangeWeapon : WeaponBehaviour
                     });
         }
 
-        // SCALE RECOIL
-        if (!_enableScaleRecoil) return;
+        if (!_enableScaleRecoil)
+            return;
 
         _scaleTween?.Kill();
         transform.localScale = _baseLocalScale;
@@ -98,5 +115,4 @@ public class StandardRangeWeapon : WeaponBehaviour
                             .SetEase(Ease.InQuad);
                 });
     }
-
 }

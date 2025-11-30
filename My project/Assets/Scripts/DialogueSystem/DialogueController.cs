@@ -10,7 +10,6 @@ using UnityEngine.UI;
 
 public class DialogueController : MonoBehaviour
 {
-    public static DialogueController Instance;
     [Header("Positions")] [SerializeField] private RectTransform _leftBeginPoint;
     [SerializeField] private RectTransform _leftFinalPoint;
     [SerializeField] private RectTransform _rightBeginPoint;
@@ -35,22 +34,21 @@ public class DialogueController : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
         _button.Clicked += Next;
+        _currentSequence = new DialogueSequence();
     }
 
     // ======================================================================
     // PUBLIC API
     // ======================================================================
 
-    public UniTask ShowSequence(string sequenceId)
+    public UniTask ShowSequence(int id)
     {
         gameObject.SetActive(true);
         _canvasGroup.alpha = 0f;
         _canvasGroup.DOFade(1f, 0.3f);
 
-        _currentSequence = _dialogueBundle.GetDialogue(sequenceId);
+        _currentSequence = _dialogueBundle.GetDialogueSequence(id);
         _currentIndex = 0;
 
         _dialogueText.text = "";
@@ -97,7 +95,7 @@ public class DialogueController : MonoBehaviour
 
     private async UniTask RunCurrent()
     {
-        while (_currentIndex < _currentSequence.Steps.Count)
+        while (_currentIndex < _currentSequence?.Steps?.Count)
         {
             var step = _currentSequence.Steps[_currentIndex];
 
@@ -107,6 +105,8 @@ public class DialogueController : MonoBehaviour
             if (_currentIndex >= _currentSequence.Steps.Count)
                 break;
         }
+
+        PlayerStats.LastDialogueId++;
     }
 
     private async UniTask ShowDialogue(DialogueData step)
