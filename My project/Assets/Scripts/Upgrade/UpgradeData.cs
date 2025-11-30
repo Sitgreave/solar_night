@@ -25,7 +25,7 @@ namespace DefaultNamespace.Upgrade
             var item = Upgrades.FirstOrDefault(x => x.UpgradeType == type);
             if (item == null) return 0;
 
-            int level = PlayerStats.Upgrades.GetValueOrDefault(type, 0);
+            var level = PlayerStats.Upgrades.GetValueOrDefault(type, 0);
             level = Mathf.Clamp(level, 0, item.Upgrades.Count - 1);
 
             return item.Upgrades[level].Amount;
@@ -39,7 +39,7 @@ namespace DefaultNamespace.Upgrade
             var item = Upgrades.FirstOrDefault(x => x.UpgradeType == type);
             if (item == null) return 0;
 
-            int level = PlayerStats.Upgrades.GetValueOrDefault(type, 0);
+            var level = PlayerStats.Upgrades.GetValueOrDefault(type, 0);
 
             if (level >= item.Upgrades.Count)
                 return 0;
@@ -76,12 +76,12 @@ namespace DefaultNamespace.Upgrade
             if (item == null)
                 return false;
 
-            int level = CurrentLevel(type);
+            var level = CurrentLevel(type);
 
             if (level >= item.Upgrades.Count)
                 return false;
 
-            int cost = GetCost(type);
+            var cost = GetCost(type);
 
             if (PlayerStats.Money < cost)
                 return false;
@@ -108,7 +108,7 @@ namespace DefaultNamespace.Upgrade
             if (candidates.Count == 0)
                 return false;
 
-            int cost = GetCost(EUpgradeType.Random);
+            var cost = GetCost(EUpgradeType.Random);
 
             if (PlayerStats.Money < cost)
                 return false;
@@ -118,7 +118,7 @@ namespace DefaultNamespace.Upgrade
             // выбираем случайный апгрейд
             var randomType = candidates[UnityEngine.Random.Range(0, candidates.Count)];
 
-            int current = CurrentLevel(randomType);
+            var current = CurrentLevel(randomType);
             PlayerStats.Upgrades[randomType] = current + 1;
 
             return true;

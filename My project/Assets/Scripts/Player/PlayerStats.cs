@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using DefaultNamespace.Upgrade;
 
 public static class PlayerStats
@@ -8,5 +10,9 @@ public static class PlayerStats
     public static int BulletThrought = 0;
     public static int Money = 100;
     public static int LastDialogueId = 0;
-    public static Dictionary<EUpgradeType, int> Upgrades = new Dictionary<EUpgradeType, int>();
+    public static Dictionary<EUpgradeType, int> Upgrades =
+            Enum.GetValues(typeof(EUpgradeType))
+                    .Cast<EUpgradeType>()
+                    .Where(t => t != EUpgradeType.None) // если надо исключить None
+                    .ToDictionary(t => t, t => 0);
 }

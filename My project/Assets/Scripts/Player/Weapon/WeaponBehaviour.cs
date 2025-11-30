@@ -50,22 +50,24 @@ public abstract class WeaponBehaviour : MonoBehaviour
     {
         if (_isReloading) return;
 
-        _isReloading = true;
 
         try
         {
+            _cts = new CancellationTokenSource();
             if (_animationTime > 0)
                 await UniTask.Delay(TimeSpan.FromSeconds(_animationTime), cancellationToken: _cts.Token);
 
-            if (this == null) return;
+            if (this == null || _cts == null) return;
 
             Attack();
-
+            _isReloading = true;
             await UniTask.Delay(TimeSpan.FromSeconds(_interval), cancellationToken: _cts.Token);
+
+            if (this == null || _cts == null) return;
         }
         catch (OperationCanceledException)
         {
-            // уничтожили объект — норм
+            _isReloading = false;
         }
         finally
         {
