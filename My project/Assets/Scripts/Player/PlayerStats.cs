@@ -9,6 +9,7 @@ public static class PlayerStats
     public static int WaveId = 0;
     public static int BulletThrought = 0;
     public static int Money = 5;
+    public static int MaxHealth = 110;
     public static int LastDialogueId = 0;
     public static Dictionary<EUpgradeType, int> Upgrades =
             Enum.GetValues(typeof(EUpgradeType))

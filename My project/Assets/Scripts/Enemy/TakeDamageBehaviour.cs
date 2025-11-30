@@ -30,10 +30,10 @@ public class TakeDamageBehaviour : MonoBehaviour
         _damageSoundType = type;
     }
 
-    public void Initialize(int maxHealth)
+    public void Initialize(int healthMultiplier)
     {
-        _maxHealth = maxHealth;
-        _health = maxHealth;
+        _maxHealth = PlayerStats.MaxHealth * healthMultiplier;
+        _health = _maxHealth;
         _isInvulnerable = false;
     }
 
