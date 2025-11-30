@@ -23,7 +23,7 @@ public class DialogueController : MonoBehaviour
     [SerializeField] private CanvasGroup _canvasGroup;
     [Header("Data")] [SerializeField] private DialogueBundle _dialogueBundle;
     private CancellationTokenSource _typingCts;
-    private DialogueSequence _currentSequence;
+    [SerializeField] private DialogueSequence _currentSequence = new DialogueSequence();
     private int _currentIndex;
     private bool _awaitNextClick;
     private readonly Dictionary<ESide, DialogueData> _lastCharacter = new();
@@ -41,6 +41,11 @@ public class DialogueController : MonoBehaviour
     // ======================================================================
     // PUBLIC API
     // ======================================================================
+    public int SequenceCount()
+    {
+        var stepsExist = _currentSequence.Steps is { Count: > 0 };
+        return stepsExist ? _currentSequence.Steps.Count : 0;
+    }
 
     public UniTask ShowSequence(int id)
     {
@@ -120,6 +125,10 @@ public class DialogueController : MonoBehaviour
         await UniTask.WaitUntil(() => !_awaitNextClick);
     }
 
+    private void OnDestroy()
+    {
+        _button.Clicked -= Next;
+    }
     // ======================================================================
     // NAME UI
     // ======================================================================

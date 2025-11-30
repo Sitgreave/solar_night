@@ -53,6 +53,7 @@ GameObject:
   - component: {fileID: 1268073059630049796}
   - component: {fileID: -1698837227333892367}
   - component: {fileID: 7279273210205749642}
+  - component: {fileID: 5012803961174860807}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -148,6 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _audioBankPlayer: {fileID: 1268073059630049796}
+  _maxHealth: 0
   _invulnerabilityTime: 0
 --- !u!114 &3813453677100607076
 MonoBehaviour:
@@ -165,13 +167,13 @@ MonoBehaviour:
   MoveSpeed: 2
   FollowRange: 6
   StopDistance: 0.94
-  AvoidRadius: 5
+  AvoidRadius: 2
   AvoidStrength: 10
   AllyMask:
     serializedVersion: 2
     m_Bits: 64
   _attackModule: {fileID: -5179090447396774228}
-  _enemyEntity: {fileID: 0}
+  _enemyEntity: {fileID: 7279273210205749642}
 --- !u!50 &5921613583097241366
 Rigidbody2D:
   serializedVersion: 5
@@ -261,7 +263,7 @@ MonoBehaviour:
   _knockbackForce: 0.02
   _damageKnockbackFactor: 0.015
   _knockbackDuration: 0.08
-  _timeToRemoveBody: 5
+  _timeToRemoveBody: 0.4
   _takeDamageBehaviour: {fileID: 2280882934537427632}
   _body: {fileID: 2357200687509726261}
   _bodySprite: {fileID: 5820809809974159613}
@@ -354,7 +356,7 @@ AudioSource:
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
-  m_Pitch: 0.92092466
+  m_Pitch: 0.949142
   Loop: 0
   Mute: 0
   Spatialize: 0
@@ -587,6 +589,23 @@ MonoBehaviour:
     AnimatorOverrideController: {fileID: 0}
   EnemyWeaponAimController: {fileID: 1004943721071076478}
   DamagableCollision: {fileID: 5876616696946264120}
+--- !u!114 &5012803961174860807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6370784545050463423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb52863fc7424260bdd8daaec716bdfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropBehaviour
+  _valueRange: {x: 1, y: 5}
+  _dropPrefab: {fileID: 1268410982549209632, guid: a5b06e23210781e4c8a98718f22712a0, type: 3}
+  _chance: 15
+  _spawnRadius: 2
+  _takeDamageBehaviour: {fileID: 2280882934537427632}
 --- !u!1 &6852500274097251194
 GameObject:
   m_ObjectHideFlags: 0

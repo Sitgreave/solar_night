@@ -20,7 +20,7 @@ GameObject:
   - component: {fileID: 3434204959950954932}
   m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -168,6 +168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TakeDamageBehaviour
   _audioBankPlayer: {fileID: 1268073059630049796, guid: cfdb0c50670a8364e855e0fe565164c9, type: 3}
+  _maxHealth: 0
   _invulnerabilityTime: 0.2
 --- !u!114 &8547081043239295703
 MonoBehaviour:

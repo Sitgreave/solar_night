@@ -1,3 +1,4 @@
+using DefaultNamespace.Upgrade;
 using UnityEngine;
 using DG.Tweening;
 
@@ -44,9 +45,17 @@ public class StandardRangeWeapon : WeaponBehaviour
     {
         PlayRecoil();
         AudioPlayer.Play(EBankTypes.PistolShot);
-        
-        var bulletCount = Mathf.Max(1, PlayerStats.BulletsAmount);
-        var through = Mathf.Max(0, PlayerStats.BulletThrought);
+
+
+        var bulletCount = 1;
+        var through = 0;
+
+        if (ControlledByPlayer)
+        {
+            bulletCount = Mathf.Max(1, (int)UpgradeData.Instance.GetValue(EUpgradeType.Bullets));
+            through = Mathf.Max(0, PlayerStats.BulletThrought);
+        }
+
 
         // направление "вперёд"
         Vector2 baseDir = _orientation == ESide.Left
@@ -54,7 +63,7 @@ public class StandardRangeWeapon : WeaponBehaviour
                 : -_outputPoint.right;
 
         // угол разброса
-        var spreadAngle = 7f;
+        var spreadAngle = 9f;
         var totalSpread = spreadAngle * (bulletCount - 1);
         var startAngle = -totalSpread * 0.5f;
 

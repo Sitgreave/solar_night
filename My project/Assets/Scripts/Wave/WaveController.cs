@@ -19,7 +19,7 @@ public class WaveController : MonoBehaviour
     {
         var waveId = PlayerStats.WaveId;
         var wave = _waveBundle.Get(waveId);
-        _enemiesLeft = wave.Enemies.Count;
+        _enemiesLeft = wave.EnemiesCount;
         MobWavesLimits = new Dictionary<EMobNames, int>();
         _currentWave = waveId;
 

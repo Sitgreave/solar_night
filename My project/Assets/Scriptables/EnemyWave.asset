@@ -23,21 +23,63 @@ MonoBehaviour:
     - EnemyId: 2
       Weight: 2
       CountLimit: 0
-    EnemiesCount: 30
+    EnemiesCount: 25
     WavePowerMultiplier: 1
     StageDelay: 6
     MobPerStage: 3
   - Enemies:
     - EnemyId: 0
-      Weight: 10
+      Weight: 8
       CountLimit: 0
     - EnemyId: 1
-      Weight: 10
+      Weight: 6
       CountLimit: 0
     - EnemyId: 2
-      Weight: 10
+      Weight: 3
       CountLimit: 0
-    EnemiesCount: 30
+    EnemiesCount: 35
+    WavePowerMultiplier: 1.1
+    StageDelay: 5
+    MobPerStage: 8
+  - Enemies:
+    - EnemyId: 0
+      Weight: 8
+      CountLimit: 0
+    - EnemyId: 1
+      Weight: 6
+      CountLimit: 0
+    - EnemyId: 2
+      Weight: 5
+      CountLimit: 0
+    EnemiesCount: 45
     WavePowerMultiplier: 1
     StageDelay: 5
-    MobPerStage: 5
+    MobPerStage: 8
+  - Enemies:
+    - EnemyId: 0
+      Weight: 8
+      CountLimit: 0
+    - EnemyId: 1
+      Weight: 6
+      CountLimit: 0
+    - EnemyId: 2
+      Weight: 5
+      CountLimit: 0
+    EnemiesCount: 45
+    WavePowerMultiplier: 1
+    StageDelay: 5
+    MobPerStage: 10
+  - Enemies:
+    - EnemyId: 0
+      Weight: 8
+      CountLimit: 0
+    - EnemyId: 1
+      Weight: 6
+      CountLimit: 0
+    - EnemyId: 2
+      Weight: 5
+      CountLimit: 0
+    EnemiesCount: 60
+    WavePowerMultiplier: 1
+    StageDelay: 5
+    MobPerStage: 15
