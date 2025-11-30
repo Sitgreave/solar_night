@@ -37,6 +37,7 @@ namespace DefaultNamespace.Enemy
             TakeDamageBehaviour.enabled = false;
             EnemyAttackModule.enabled = false;
             DamagableCollision.enabled = false;
+            EnemyWeaponAimController.enabled = false;
         }
     }
 }

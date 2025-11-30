@@ -32,6 +32,7 @@ namespace Player
             _takeDamageBehaviour.enabled = false;
             _playerMovement.enabled = false;
             MobStateController.enabled = false;
+            
         }
     }
 }

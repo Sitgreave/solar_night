@@ -15,7 +15,6 @@ namespace DefaultNamespace
         [Header("Refs")] [SerializeField] private TakeDamageBehaviour _takeDamageBehaviour;
         [SerializeField] private Collider2D _body;
         [SerializeField] private SpriteRenderer _bodySprite;
-    
         private Color _defaultColor;
         private float _defaultScale;
 
@@ -49,15 +48,20 @@ namespace DefaultNamespace
         {
             var tr = _body.transform;
 
-            // scale punch
-            tr.DOPunchScale(-new Vector3(0.1f, 0.1f, 0.1f), _damageImpactTime);
+            tr.DOKill();
+            tr.localScale = Vector3.one * _defaultScale;
 
-            // color flash
+            tr.DOScale(_defaultScale * 0.9f, _damageImpactTime / 2f)
+                    .SetEase(Ease.OutQuad)
+                    .OnComplete(() =>
+                            tr.DOScale(_defaultScale, _damageImpactTime / 2f).SetEase(Ease.OutQuad)
+                    );
+
             var hitColor = new Color(1f, 0.6f, 0.6f);
-
             _bodySprite.DOColor(hitColor, _damageImpactTime / 2f)
-                    .OnComplete(() => { _bodySprite.DOColor(_defaultColor, _damageImpactTime / 2f); });
+                    .OnComplete(() => _bodySprite.DOColor(_defaultColor, _damageImpactTime / 2f));
         }
+
 
         private void DoKnockback(Vector2 hitDir, float damage)
         {
@@ -78,7 +82,7 @@ namespace DefaultNamespace
             DOTween.Kill($"{gameObject.GetHashCode()}_knock");
             var rb = _body.attachedRigidbody;
 
-            rb.AddForce(target, ForceMode2D.Impulse);
+            rb.MovePosition(target);
         }
 
         // ----------- DEATH -----------

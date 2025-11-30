@@ -11,14 +11,15 @@ public class GameStateController : MonoBehaviour
     [SerializeField] private DialogueController _dialogueController;
     [SerializeField] private PlayerSpawner _playerSpawner;
     private PlayerEntity _playerEntity;
+
     private async void Start()
     {
-        await _dialogueController.ShowSequence(PlayerStats.LastDialogueId);
-
-        if (PlayerStats.LastDialogueId > _dialogueController.SequenceCount)
+        if (PlayerStats.LastDialogueId > _dialogueController.SequenceCount())
         {
             return;
         }
+        await _dialogueController.ShowSequence(PlayerStats.LastDialogueId);
+        
         _playerSpawner.SpawnImmediate();
         _waveController.StartWave();
         _waveController.WaveEnded += WinRestart;

@@ -142,6 +142,7 @@ public class Bullet : MonoBehaviour
 
     private void Despawn()
     {
+        if (gameObject == null) return;
         if (!gameObject.activeSelf) return;
 
         _cts?.Cancel();
