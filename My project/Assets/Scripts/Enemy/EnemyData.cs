@@ -19,6 +19,12 @@ namespace DefaultNamespace.Enemy
         public float ChargeSpeed = 15;
         public float ChargeTime = 1.5f;
         public RuntimeAnimatorController AnimatorOverrideController;
+        
+        // Audio bank specific for this enemy (assign in EnemyBundle/Inspector)
+        public ProceduralSoundBank EnemyAudioBank;
+
+        // Personal damage sound key for this enemy (can be set in EnemyBundle)
+        public EBankTypes DamageSoundType = EBankTypes.PlayerTakeDamage;
     }
 
     [Serializable]

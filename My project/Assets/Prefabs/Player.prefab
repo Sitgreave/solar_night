@@ -18,6 +18,8 @@ GameObject:
   - component: {fileID: 8547081043239295703}
   - component: {fileID: 4426531223205330515}
   - component: {fileID: 3434204959950954932}
+  - component: {fileID: -1570556489696777875}
+  - component: {fileID: -3904463565341666316}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -167,9 +169,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8badb69b675511d419da9a70a2ea8656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TakeDamageBehaviour
-  _audioBankPlayer: {fileID: 1268073059630049796, guid: cfdb0c50670a8364e855e0fe565164c9, type: 3}
+  _audioBankPlayer: {fileID: -1570556489696777875}
   _maxHealth: 0
   _invulnerabilityTime: 0.2
+  _damageSoundType: 2
 --- !u!114 &8547081043239295703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,6 +201,10 @@ MonoBehaviour:
   Acceleration: 12
   Deceleration: 16
   _takeDamageBehaviour: {fileID: 7083952566905137678}
+  _audioBankPlayer: {fileID: -1570556489696777875}
+  _playerAudioBank: {fileID: 11400000, guid: e061d144916b63d46a40720d0b4e213e, type: 2}
+  _minStepInterval: 0.25
+  _maxStepInterval: 0.5
 --- !u!114 &3434204959950954932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212,6 +219,117 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimationsStateController
   _animatorController: {fileID: 3976177178645869014}
   _movementController: {fileID: 4426531223205330515}
+--- !u!114 &-1570556489696777875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7757625119034889028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9133d6ae2f721f54db946e15568f521b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioBankPlayer
+  audioSource: {fileID: -3904463565341666316}
+  soundBank: {fileID: 11400000, guid: e061d144916b63d46a40720d0b4e213e, type: 2}
+--- !u!82 &-3904463565341666316
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7757625119034889028}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &7842551034381444022
 GameObject:
   m_ObjectHideFlags: 0

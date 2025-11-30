@@ -26,6 +26,8 @@ MonoBehaviour:
     ChargeSpeed: 15
     ChargeTime: 1.5
     AnimatorOverrideController: {fileID: 9100000, guid: d81a415755b97fe46bb89b99fc437f72, type: 2}
+    EnemyAudioBank: {fileID: 11400000, guid: 3a75f5d27403f6b4e99f545daf8ccd05, type: 2}
+    DamageSoundType: 7
   - Id: 1
     Speed: 4
     AttackDamage: 5
@@ -39,6 +41,8 @@ MonoBehaviour:
     ChargeSpeed: 15
     ChargeTime: 1.5
     AnimatorOverrideController: {fileID: 9100000, guid: bd3d3fbc8b368934cbcc72da3aa1316e, type: 2}
+    EnemyAudioBank: {fileID: 11400000, guid: f69afbd3e49f65448b5b09a34bce1e92, type: 2}
+    DamageSoundType: 6
   - Id: 2
     Speed: 3
     AttackDamage: 0
@@ -52,6 +56,8 @@ MonoBehaviour:
     ChargeSpeed: 10
     ChargeTime: 0.5
     AnimatorOverrideController: {fileID: 9100000, guid: 4f25527251ddf8a42b94e4447869749f, type: 2}
+    EnemyAudioBank: {fileID: 11400000, guid: 4bc8d0e607bdd3248916dda7f7281e48, type: 2}
+    DamageSoundType: 4
   - Id: 3
     Speed: 8
     AttackDamage: 2
@@ -65,3 +71,5 @@ MonoBehaviour:
     ChargeSpeed: 15
     ChargeTime: 1.5
     AnimatorOverrideController: {fileID: 0}
+    EnemyAudioBank: {fileID: 0}
+    DamageSoundType: 2

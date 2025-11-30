@@ -1465,6 +1465,8 @@ MonoBehaviour:
   _marketSceneName: 
   _dialogueController: {fileID: 289425455}
   _playerSpawner: {fileID: 306603271}
+  _dialogueMusic: {fileID: 8300000, guid: 6e4924ef945873840a9885062720a885, type: 3}
+  _wavesMusic: {fileID: 8300000, guid: 31e43b56ba11a854a9ade8d59313337f, type: 3}
 --- !u!4 &1306477471
 Transform:
   m_ObjectHideFlags: 0

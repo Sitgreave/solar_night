@@ -5,6 +5,14 @@ public class AudioBankPlayer : MonoBehaviour
     [SerializeField] private AudioSource audioSource;      // сюда в инспекторе
     [SerializeField] private ProceduralSoundBank soundBank;
 
+    public AudioSource AudioSource => audioSource;
+
+    // Позволяет назначить банк в рантайме
+    public void SetBank(ProceduralSoundBank bank)
+    {
+        soundBank = bank;
+    }
+
     public void Play(EBankTypes soundType)
     {
         if (soundBank == null)
