@@ -3,6 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Player;
+using Unity.Cinemachine;
 
 public class TakeDamageBehaviour : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class TakeDamageBehaviour : MonoBehaviour
     private CancellationTokenSource _invulCts;
     public event Action<float, Vector2> OnTakeDamage;
     public event Action OnDeath;
+    public CinemachineImpulseSource damageImpulse;
 
     [Header("Audio")]
     [SerializeField] private EBankTypes _damageSoundType = EBankTypes.PlayerTakeDamage;
@@ -43,7 +45,9 @@ public class TakeDamageBehaviour : MonoBehaviour
         if (_isInvulnerable) return; // не трогаем таймер, если уже в инвуле
 
         _health -= damage;
-
+        // camera shake
+        if (damageImpulse != null)
+            damageImpulse.GenerateImpulse();
         // Диагностический лог: кто и какой тип звука пытается проиграть
         if (_audioBankPlayer == null)
         {
