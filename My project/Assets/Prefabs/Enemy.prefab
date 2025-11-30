@@ -153,6 +153,7 @@ MonoBehaviour:
   _maxHealth: 0
   _invulnerabilityTime: 0
   damageImpulse: {fileID: -2579994785659732462}
+  isVignetteOnDamage: 0
   _damageSoundType: 2
 --- !u!114 &3813453677100607076
 MonoBehaviour:
@@ -669,7 +670,7 @@ MonoBehaviour:
     DissipationMode: 2
     DissipationDistance: 100
     PropagationSpeed: 343
-  DefaultVelocity: {x: 0.1, y: 0.1, z: 0}
+  DefaultVelocity: {x: 0.033333335, y: 0.033333335, z: 0}
 --- !u!1 &6852500274097251194
 GameObject:
   m_ObjectHideFlags: 0

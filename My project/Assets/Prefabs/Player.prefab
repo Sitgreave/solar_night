@@ -172,6 +172,8 @@ MonoBehaviour:
   _audioBankPlayer: {fileID: -1570556489696777875}
   _maxHealth: 0
   _invulnerabilityTime: 0.2
+  damageImpulse: {fileID: 0}
+  isVignetteOnDamage: 1
   _damageSoundType: 2
 --- !u!114 &8547081043239295703
 MonoBehaviour:

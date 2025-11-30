@@ -18,6 +18,8 @@ public class TakeDamageBehaviour : MonoBehaviour
     public event Action<float, Vector2> OnTakeDamage;
     public event Action OnDeath;
     public CinemachineImpulseSource damageImpulse;
+    
+    [SerializeField] private bool isVignetteOnDamage = false;
 
     [Header("Audio")]
     [SerializeField] private EBankTypes _damageSoundType = EBankTypes.PlayerTakeDamage;
@@ -42,12 +44,18 @@ public class TakeDamageBehaviour : MonoBehaviour
     public void GetDamage(int damage, Vector2 hitDirection)
     {
         if (_health <= 0f) return;
-        if (_isInvulnerable) return; // не трогаем таймер, если уже в инвуле
+        if (_isInvulnerable) return;
 
         _health -= damage;
         // camera shake
         if (damageImpulse != null)
             damageImpulse.GenerateImpulse();
+
+        if (DamageVignette.Instance != null  && isVignetteOnDamage)
+        {
+            DamageVignette.Instance.PlayHitFlash();
+        }
+
         // Диагностический лог: кто и какой тип звука пытается проиграть
         if (_audioBankPlayer == null)
         {
