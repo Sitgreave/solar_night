@@ -34,8 +34,8 @@ public class HPView : MonoBehaviour
         _playerHealth.text = Mathf.RoundToInt(percentage * 100f) + "%";
 
         // Плавная смена цвета
-        _barOutline.color = Color.Lerp(LowColor, FullBarColor, percentage);
-        _bar.color = Color.Lerp(LowColor, FullOutlineColor, percentage);
+        //_barOutline.color = Color.Lerp(LowColor, FullBarColor, percentage);
+        //_bar.color = Color.Lerp(LowColor, FullOutlineColor, percentage);
     }
 
     private void OnDestroy()

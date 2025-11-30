@@ -43,7 +43,7 @@ MonoBehaviour:
     Speed: 3
     AttackDamage: 0
     Sprite: {fileID: 1314926691516020135, guid: 1b4733ad018a2e34a8362e1879567fab, type: 3}
-    Health: 100
+    Health: 70
     ContactDamage: 10
     AttackDelay: 0.8
     AttackRange: 6
@@ -52,16 +52,3 @@ MonoBehaviour:
     ChargeSpeed: 10
     ChargeTime: 0.5
     AnimatorOverrideController: {fileID: 9100000, guid: 4f25527251ddf8a42b94e4447869749f, type: 2}
-  - Id: 3
-    Speed: 8
-    AttackDamage: 2
-    Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-    Health: 30
-    ContactDamage: 5
-    AttackDelay: 0.5
-    AttackRange: 2
-    AttackType: 2
-    WeaponName: 0
-    ChargeSpeed: 15
-    ChargeTime: 1.5
-    AnimatorOverrideController: {fileID: 0}
