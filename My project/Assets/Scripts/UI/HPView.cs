@@ -29,14 +29,16 @@ public class HPView : MonoBehaviour
 
     private void UpdateHp(float hp, Vector2 _ = default)
     {
-        float percentage = hp / UpgradeData.Instance.GetValue(EUpgradeType.HP) * _player.TakeDamageBehaviour._maxHealth;
+        var maxHp = _player.TakeDamageBehaviour._maxHealth;
 
+        var percentage = hp / maxHp;
         _bar.fillAmount = percentage;
-        _playerHealth.text = Mathf.RoundToInt(percentage * 100f) + "%";
 
-        // Плавная смена цвета
-        //_barOutline.color = Color.Lerp(LowColor, FullBarColor, percentage);
-        //_bar.color = Color.Lerp(LowColor, FullOutlineColor, percentage);
+        // Показываем HP
+        _playerHealth.text = Mathf.RoundToInt(hp).ToString();
+
+        // Если проценты:
+        // _playerHealth.text = Mathf.RoundToInt(percentage * 100).ToString();
     }
 
     private void OnDestroy()
