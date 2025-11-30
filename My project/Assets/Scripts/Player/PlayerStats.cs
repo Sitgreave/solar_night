@@ -12,6 +12,7 @@ public static class PlayerStats
     public static int BulletThrought = 1;
     public static int Money = 100;
     public static float BulletSpeedMultiplier = 1;
-    
+    public static int LastDialogueId = 0;
+
 
 }

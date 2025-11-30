@@ -15,11 +15,6 @@ public class WaveController : MonoBehaviour
     public event Action<int> WaveStarted;
     private Dictionary<EMobNames, int> MobWavesLimits;
 
-    private void Start()
-    {
-        StartWave();
-    }
-
     public void StartWave()
     {
         var waveId = PlayerStats.WaveId;
@@ -95,9 +90,9 @@ public class WaveController : MonoBehaviour
     {
         _enemiesLeft--;
 
-        if (_enemiesLeft == 0)
-        {
-            WaveEnded?.Invoke(_currentWave);
-        }
+        if (_enemiesLeft != 0) return;
+
+        WaveEnded?.Invoke(_currentWave);
+        PlayerStats.WaveId++;
     }
 }

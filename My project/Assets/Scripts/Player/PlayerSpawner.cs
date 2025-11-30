@@ -10,12 +10,7 @@ namespace Player.WeaponCreation
         [SerializeField] private CinemachineCamera _camera;
         private PlayerEntity _currentPlayer;
 
-        private void Start()
-        {
-            SpawnImmediate();
-        }
-
-        private void SpawnImmediate()
+        public void SpawnImmediate()
         {
             _currentPlayer = Instantiate(_playerPrefab);
             _currentPlayer.WeaponPositionController.Init(_currentPlayer.playerMovement.transform);
