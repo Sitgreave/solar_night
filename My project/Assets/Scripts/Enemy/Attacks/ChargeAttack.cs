@@ -26,6 +26,47 @@ public class ChargeAttack : IAttackModule, IDisposable
 
         var token = _cts.Token;
 
+        if (stats == null)
+        {
+            Debug.LogWarning("[ChargeAttack] stats is null, aborting attack.");
+            return;
+        }
+
+        // Play JirDash sound from enemy's audio bank (try AudioBankPlayer on same GameObject, fallback to PlayClipAtPoint)
+        try
+        {
+            if (stats.EnemyAudioBank != null)
+            {
+                // try find AudioBankPlayer on the same object as Rigidbody2D
+                var audioPlayer = _rb.GetComponent<AudioBankPlayer>();
+                if (audioPlayer != null)
+                {
+                    audioPlayer.SetBank(stats.EnemyAudioBank);
+                    audioPlayer.Play(EBankTypes.JirDash);
+                }
+                else
+                {
+                    // fallback: extract clip from bank and play at position
+                    if (stats.EnemyAudioBank.TryGetSound(EBankTypes.JirDash, out var entry)
+                        && entry.clips != null && entry.clips.Count > 0)
+                    {
+                        AudioClip clipToPlay = entry.useRandom && entry.clips.Count > 1
+                            ? entry.clips[UnityEngine.Random.Range(0, entry.clips.Count)]
+                            : entry.clips[0];
+
+                        if (clipToPlay != null)
+                        {
+                            AudioSource.PlayClipAtPoint(clipToPlay, _rb.position);
+                        }
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[ChargeAttack] Failed to play JirDash sound: {ex.Message}");
+        }
+
         // задержка
         if (stats.AttackDelay > 0)
             await UniTask.Delay((int)(stats.AttackDelay * 1000), cancellationToken: token);
