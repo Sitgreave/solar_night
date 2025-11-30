@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using DefaultNamespace.Upgrade;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -31,8 +32,8 @@ public abstract class WeaponBehaviour : MonoBehaviour
 
         if (!ControlledByPlayer) return;
 
-        _damage = (int)(_damage * PlayerStats.DamageMultiplier);
-        _interval /= PlayerStats.AttackSpeedMultiplier;
+        _damage = (int)(_damage * UpgradeData.Instance.GetValue(EUpgradeType.Damage));
+        _interval /= UpgradeData.Instance.GetValue(EUpgradeType.Attackspeed);
     }
 
     private void Update()

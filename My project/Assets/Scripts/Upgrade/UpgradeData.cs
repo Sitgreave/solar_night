@@ -8,127 +8,126 @@ namespace DefaultNamespace.Upgrade
     [CreateAssetMenu(fileName = "UpgradeData", menuName = "Upgrade/UpgradeData")]
     public class UpgradeData : ScriptableObject
     {
+        public static UpgradeData Instance { get; private set; }
+
+        private void OnEnable()
+        {
+            Instance = this;
+        }
+
         public List<UpgradeItem> Upgrades = new List<UpgradeItem>();
 
-        public int GetCoastCost(EUpgradeType upgradeType)
+        // =========================================================
+        //                  ГЕТТЕР ФИНАЛЬНОГО ЗНАЧЕНИЯ
+        // =========================================================
+        public float GetValue(EUpgradeType type)
         {
-            var item = Upgrades.FirstOrDefault(x => x.UpgradeType == upgradeType);
+            var item = Upgrades.FirstOrDefault(x => x.UpgradeType == type);
             if (item == null) return 0;
 
-            var level = CurrentUpgradeLevel(upgradeType);
-            if (level >= item.Upgrades.Count) return 0;
-
-            return item.Upgrades[level].Cost;
-        }
-
-        public int CurrentUpgradeLevel(EUpgradeType upgradeType)
-        {
-            var stats = PlayerStats.Upgrades;
-            return stats.GetValueOrDefault(upgradeType, 0);
-        }
-
-        public int GetNextUpgradeAmount(EUpgradeType upgradeType)
-        {
-            var item = Upgrades.FirstOrDefault(x => x.UpgradeType == upgradeType);
-            if (item == null) return 0;
-
-            var level = CurrentUpgradeLevel(upgradeType);
-            if (level >= item.Upgrades.Count) return 0;
+            int level = PlayerStats.Upgrades.GetValueOrDefault(type, 0);
+            level = Mathf.Clamp(level, 0, item.Upgrades.Count - 1);
 
             return item.Upgrades[level].Amount;
         }
 
-        public string GetDescription(EUpgradeType upgradeType)
+        // =========================================================
+        //                          COST
+        // =========================================================
+        public int GetCost(EUpgradeType type)
         {
-            var item = Upgrades.FirstOrDefault(x => x.UpgradeType == upgradeType);
-            return item?.Description ?? "—";
+            var item = Upgrades.FirstOrDefault(x => x.UpgradeType == type);
+            if (item == null) return 0;
+
+            int level = PlayerStats.Upgrades.GetValueOrDefault(type, 0);
+
+            if (level >= item.Upgrades.Count)
+                return 0;
+
+            return item.Upgrades[level].Cost;
         }
 
-        public string GetName(EUpgradeType upgradeType)
+        public int CurrentLevel(EUpgradeType type)
         {
-            var item = Upgrades.FirstOrDefault(x => x.UpgradeType == upgradeType);
-            return item?.Name ?? upgradeType.ToString();
+            return PlayerStats.Upgrades.GetValueOrDefault(type, 0);
         }
 
-        // ======================================================================
-        //                           ПОКУПКА АПГРЕЙДА
-        // ======================================================================
-        public bool BuyUpgrade(EUpgradeType upgradeType)
+        public string GetName(EUpgradeType type)
         {
-            var item = Upgrades.FirstOrDefault(x => x.UpgradeType == upgradeType);
-            if (item == null) return false;
+            return Upgrades.FirstOrDefault(x => x.UpgradeType == type)?.Name ?? type.ToString();
+        }
 
-            int level = CurrentUpgradeLevel(upgradeType);
+        public string GetDescription(EUpgradeType type)
+        {
+            return Upgrades.FirstOrDefault(x => x.UpgradeType == type)?.Description ?? "—";
+        }
 
-            // Нет дальнейших уровней
+        // =========================================================
+        //                        ПОКУПКА
+        // =========================================================
+        public bool BuyUpgrade(EUpgradeType type)
+        {
+            // Random — отдельная логика
+            if (type == EUpgradeType.Random)
+                return BuyRandomUpgrade();
+
+            var item = Upgrades.FirstOrDefault(x => x.UpgradeType == type);
+
+            if (item == null)
+                return false;
+
+            int level = CurrentLevel(type);
+
             if (level >= item.Upgrades.Count)
                 return false;
 
-            var upgrade = item.Upgrades[level];
-            int cost = upgrade.Cost;
+            int cost = GetCost(type);
 
-            // Недостаточно денег
             if (PlayerStats.Money < cost)
                 return false;
 
-            // Снимаем деньги
             PlayerStats.Money -= cost;
 
-            // Поднимаем уровень
-            if (!PlayerStats.Upgrades.ContainsKey(upgradeType))
-                PlayerStats.Upgrades[upgradeType] = 0;
-
-            PlayerStats.Upgrades[upgradeType]++;
-
-            // Применяем эффект
-            ApplyUpgradeEffect(upgradeType, upgrade.Amount);
-
+            // повышаем уровень
+            PlayerStats.Upgrades[type] = level + 1;
             return true;
         }
 
-        // ======================================================================
-        //                   ПРИМЕНЕНИЕ КОНКРЕТНЫХ ЭФФЕКТОВ
-        // ======================================================================
-        private void ApplyUpgradeEffect(EUpgradeType type, int amount)
+        // =========================================================
+        //          РАНДОМ: ВЫБОР ОДНОГО ИЗ ДОСТУПНЫХ АПГРЕЙДОВ
+        // =========================================================
+        private bool BuyRandomUpgrade()
         {
-            switch (type)
-            {
-                case EUpgradeType.Movespeed:
-                    PlayerStats.MoveSpeed += amount;
-                    break;
+            // список реальных апгрейдов
+            var candidates = Upgrades
+                    .Where(x => x.UpgradeType != EUpgradeType.Random)
+                    .Where(x => CurrentLevel(x.UpgradeType) < x.Upgrades.Count)
+                    .Select(x => x.UpgradeType)
+                    .ToList();
 
-                case EUpgradeType.Damage:
-                    PlayerStats.DamageMultiplier += amount;
-                    break;
+            if (candidates.Count == 0)
+                return false;
 
-                case EUpgradeType.Attackspeed:
-                    PlayerStats.AttackSpeedMultiplier += amount;
-                    break;
+            int cost = GetCost(EUpgradeType.Random);
 
-                case EUpgradeType.AttackRange:
-                    PlayerStats.AttackDistanceMultiplier += amount;
-                    break;
+            if (PlayerStats.Money < cost)
+                return false;
 
-                case EUpgradeType.Bullets:
-                    PlayerStats.BulletsAmount += amount;
-                    break;
+            PlayerStats.Money -= cost;
 
-                case EUpgradeType.HP:
-                    PlayerStats.MaxHealth += amount;
-                    break;
+            // выбираем случайный апгрейд
+            var randomType = candidates[UnityEngine.Random.Range(0, candidates.Count)];
 
-                case EUpgradeType.Income:
-                    // доход — процентный бонус
-                    PlayerStats.Money += amount;
-                    break;
+            int current = CurrentLevel(randomType);
+            PlayerStats.Upgrades[randomType] = current + 1;
 
-                default:
-                    Debug.LogWarning($"No effect handler for upgrade type: {type}");
-                    break;
-            }
+            return true;
         }
     }
 
+    // =============================================================
+    //                        DATA CLASSES
+    // =============================================================
     [Serializable]
     public class UpgradeItem
     {
@@ -137,6 +136,13 @@ namespace DefaultNamespace.Upgrade
         public Sprite Icon;
         public string Name;
         public string Description;
+    }
+
+    [Serializable]
+    public class UpgradeAndCost
+    {
+        public int Cost;
+        public float Amount; // итоговое значение на этом уровне
     }
 
     public enum EUpgradeType
@@ -150,12 +156,5 @@ namespace DefaultNamespace.Upgrade
         AttackRange,
         Random,
         Income,
-    }
-
-    [Serializable]
-    public class UpgradeAndCost
-    {
-        public int Cost;
-        public int Amount;
     }
 }
