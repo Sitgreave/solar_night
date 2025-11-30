@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 public class GameStateController : MonoBehaviour
 {
     [SerializeField] private WaveController _waveController;
-    [SerializeField] private string _marketSceneName;
+    [SerializeField] private string _marketSceneName = "Market";
     [SerializeField] private DialogueController _dialogueController;
     [SerializeField] private PlayerSpawner _playerSpawner;
     [Header("Music")]
@@ -40,15 +40,10 @@ public class GameStateController : MonoBehaviour
         PlayerStats.LastDialogueId--;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
-
-    private void OnWaveEnded(int waveIndex)
-    {
-       WinRestart(waveIndex);
-    }
-
+    
     private void WinRestart(int waveIndex)
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene(_marketSceneName);
     }
 
     private void OnDisable()

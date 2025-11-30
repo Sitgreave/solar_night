@@ -32,7 +32,7 @@ MonoBehaviour:
       Weight: 6
       CountLimit: 0
     - EnemyId: 2
-      Weight: 3
+      Weight: 1
       CountLimit: 0
     EnemiesCount: 35
     WavePowerMultiplier: 1.1
@@ -46,7 +46,7 @@ MonoBehaviour:
       Weight: 6
       CountLimit: 0
     - EnemyId: 2
-      Weight: 5
+      Weight: 3
       CountLimit: 0
     EnemiesCount: 45
     WavePowerMultiplier: 1

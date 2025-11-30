@@ -23,9 +23,10 @@ namespace DefaultNamespace.Enemy
             MovementController.Initialize(StatsData.Speed);
             Follower.Initialize(playerEntity.playerMovement.transform, statsData.AttackRange);
             TakeDamageBehaviour.Initialize(statsData.Health);
-
+            gameObject.SetActive(true);
             // assign audio bank in player if available
             AudioBank = statsData.EnemyAudioBank;
+
             if (_audioBankPlayer == null)
                 _audioBankPlayer = GetComponent<AudioBankPlayer>();
 
@@ -54,6 +55,7 @@ namespace DefaultNamespace.Enemy
             EnemyAttackModule.enabled = false;
             DamagableCollision.enabled = false;
             EnemyWeaponAimController.enabled = false;
+            gameObject.SetActive(false);
         }
     }
 }
