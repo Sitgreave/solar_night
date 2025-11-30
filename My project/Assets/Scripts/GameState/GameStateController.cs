@@ -22,9 +22,12 @@ public class GameStateController : MonoBehaviour
             return;
         }
 
+<<<<<<< HEAD
         // play dialogue music
         MusicPlayer.Instance.PlayMusic(_dialogueMusic, volume: 0.7f);
 
+=======
+>>>>>>> be150b50829eb2bc5952a1100917a92cddebf32b
         await _dialogueController.ShowSequence(PlayerStats.LastDialogueId);
 
         _playerSpawner.SpawnImmediate();
@@ -44,7 +47,7 @@ public class GameStateController : MonoBehaviour
 
     private void OnWaveEnded(int waveIndex)
     {
-        LoseRestart();
+       WinRestart(waveIndex);
     }
 
     private void WinRestart(int waveIndex)

@@ -357,10 +357,14 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
 <<<<<<< HEAD
+<<<<<<< HEAD
   m_Pitch: 0.93155354
 =======
   m_Pitch: 0.9830646
 >>>>>>> 8e906af6ca49a4aec7c4d700168940515ac48e3a
+=======
+  m_Pitch: 0.9089174
+>>>>>>> be150b50829eb2bc5952a1100917a92cddebf32b
   Loop: 0
   Mute: 0
   Spatialize: 0
