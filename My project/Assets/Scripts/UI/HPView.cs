@@ -29,7 +29,7 @@ public class HPView : MonoBehaviour
 
     private void UpdateHp(float hp, Vector2 _ = default)
     {
-        float percentage = hp / UpgradeData.Instance.GetValue(EUpgradeType.HP);
+        float percentage = hp / UpgradeData.Instance.GetValue(EUpgradeType.HP) * _player.TakeDamageBehaviour._maxHealth;
 
         _bar.fillAmount = percentage;
         _playerHealth.text = Mathf.RoundToInt(percentage * 100f) + "%";

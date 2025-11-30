@@ -9,7 +9,7 @@ public class TakeDamageBehaviour : MonoBehaviour
 {
     [SerializeField] private AudioBankPlayer _audioBankPlayer;
     public int HP => _health;
-    [Header("Health")] [SerializeField] private int _maxHealth;
+    [Header("Health")] [SerializeField] public int _maxHealth;
     private int _health;
     [Header("Invulnerability")] [SerializeField]
     private float _invulnerabilityTime = 0.2f;
