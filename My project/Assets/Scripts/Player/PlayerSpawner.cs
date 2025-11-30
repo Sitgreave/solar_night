@@ -17,7 +17,7 @@ namespace Player.WeaponCreation
             _currentPlayer.WeaponPositionController.Init(_currentPlayer.playerMovement.transform);
             _currentPlayer.WeaponPositionController.AddWeapon(PlayerStats.WeaponIds);
             _currentPlayer.playerMovement.Initialize(UpgradeData.Instance.GetValue(EUpgradeType.Movespeed));
-            _currentPlayer.TakeDamageBehaviour.Initialize((int)UpgradeData.Instance.GetValue(EUpgradeType.HP));
+            _currentPlayer.TakeDamageBehaviour.Initialize((int)UpgradeData.Instance.GetValue(EUpgradeType.HP), true);
             _camera.Follow = _currentPlayer.transform;
             _currentPlayer.Initialize();
         }

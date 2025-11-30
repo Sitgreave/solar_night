@@ -22,7 +22,7 @@ namespace DefaultNamespace.Enemy
             _spriteRenderer.sprite = statsData.Sprite;
             MovementController.Initialize(StatsData.Speed);
             Follower.Initialize(playerEntity.playerMovement.transform, statsData.AttackRange);
-            TakeDamageBehaviour.Initialize(statsData.Health);
+            TakeDamageBehaviour.Initialize(statsData.Health, false);
             gameObject.SetActive(true);
             // assign audio bank in player if available
             AudioBank = statsData.EnemyAudioBank;

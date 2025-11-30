@@ -18,9 +18,7 @@ public class TakeDamageBehaviour : MonoBehaviour
     public event Action<float, Vector2> OnTakeDamage;
     public event Action OnDeath;
     public CinemachineImpulseSource damageImpulse;
-
-    [Header("Audio")]
-    [SerializeField] private EBankTypes _damageSoundType = EBankTypes.PlayerTakeDamage;
+    [Header("Audio")] [SerializeField] private EBankTypes _damageSoundType = EBankTypes.PlayerTakeDamage;
 
     public void SetAudioBankPlayer(AudioBankPlayer player)
     {
@@ -32,9 +30,17 @@ public class TakeDamageBehaviour : MonoBehaviour
         _damageSoundType = type;
     }
 
-    public void Initialize(int healthMultiplier)
+    public void Initialize(int healthMultiplier, bool player)
     {
-        _maxHealth = PlayerStats.MaxHealth * healthMultiplier;
+        if (player)
+        {
+            _maxHealth = PlayerStats.MaxHealth * healthMultiplier;
+        }
+        else
+        {
+            _maxHealth = healthMultiplier;
+        }
+
         _health = _maxHealth;
         _isInvulnerable = false;
     }
@@ -45,9 +51,11 @@ public class TakeDamageBehaviour : MonoBehaviour
         if (_isInvulnerable) return; // не трогаем таймер, если уже в инвуле
 
         _health -= damage;
+
         // camera shake
         if (damageImpulse != null)
             damageImpulse.GenerateImpulse();
+
         // Диагностический лог: кто и какой тип звука пытается проиграть
         if (_audioBankPlayer == null)
         {
