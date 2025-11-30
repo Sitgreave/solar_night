@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: d9978c6be4b26954b875f2a513669e0d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - clickClip: {fileID: 8300000, guid: 4467e0358d2f5d24b9ce3312000dee5b, type: 3}
+  - openMenuClip: {fileID: 8300000, guid: e70e959a57aab524d82d8b7c93800d68, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

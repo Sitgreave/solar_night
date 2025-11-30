@@ -17,7 +17,7 @@ MonoBehaviour:
     Speed: 3
     AttackDamage: 0
     Sprite: {fileID: 5690595477483399354, guid: 5b51fc849a122db47bcf26cdb9bd460b, type: 3}
-    Health: 20
+    Health: 10
     ContactDamage: 3
     AttackDelay: 5
     AttackRange: -3.87
