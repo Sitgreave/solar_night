@@ -20,7 +20,7 @@ MonoBehaviour:
     Health: 20
     ContactDamage: 3
     AttackDelay: 5
-    AttackRange: 0
+    AttackRange: -3.87
     AttackType: 0
     WeaponName: 0
     ChargeSpeed: 15
