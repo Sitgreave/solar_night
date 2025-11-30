@@ -23,6 +23,7 @@ public class HPView : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (_player == null) return;
         _player.TakeDamageBehaviour.OnTakeDamage -= UpdateHp;
     }
 }

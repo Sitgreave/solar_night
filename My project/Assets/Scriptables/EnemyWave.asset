@@ -37,7 +37,7 @@ MonoBehaviour:
     - EnemyId: 2
       Weight: 10
       CountLimit: 0
-    EnemiesCount: 30
+    EnemiesCount: 40
     WavePowerMultiplier: 1
     StageDelay: 5
     MobPerStage: 5
